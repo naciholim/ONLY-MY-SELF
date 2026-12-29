@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyVerse - AI Study Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070714;
+      color: #ffffff;
+    }
+    .glass-card {
+      background: rgba(20, 19, 42, 0.75);
+      border: 1px solid rgba(139, 92, 246, 0.18);
+      backdrop-filter: blur(12px);
+    }
+    .purple-banner {
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 50%, #6d28d9 100%);
+      box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.5);
+    }
+    .menu-active {
+      background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    }
+    .menu-item:hover:not(.menu-active) {
+      background: rgba(139, 92, 246, 0.12);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0a1a; }
+    ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 10px; }
+  </style>
+</head>
+<body class="min-h-screen flex overflow-hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-[#0b0a1a] border-r border-purple-900/30 flex flex-col justify-between p-4 shrink-0">
+    <div>
+      <!-- Logo -->
+      <div class="flex items-center gap-3 px-2 mb-6">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-400 flex items-center justify-center font-bold text-lg shadow-lg shadow-purple-500/30">
+          ⚡
+        </div>
+        <div>
+          <h1 class="font-bold text-base leading-tight bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">StudyVerse</h1>
+          <p class="text-[11px] text-slate-400">AI Study Platform</p>
+        </div>
+      </div>
+
+      <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider px-3 mb-2">Navigation</p>
+
+      <!-- Menu List (10 Items) -->
+      <nav class="space-y-1.5" id="sidebar-menu">
+        <button onclick="switchTab('dashboard', this)" class="menu-item menu-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition">
+          <span class="text-lg">📊</span>
+          <div>
+            <p class="text-sm font-semibold leading-none">Dashboard</p>
+            <p class="text-[11px] opacity-75 mt-0.5">Overview & analytics</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('timer', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">⏱️</span>
+          <div>
+            <p class="text-sm font-medium leading-none">Study Timer</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Focus & Pomodoro</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('routine', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">📅</span>
+          <div>
+            <p class="text-sm font-medium leading-none">My Routine</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Daily study schedule</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('todo', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">✅</span>
+          <div>
+            <p class="text-sm font-medium leading-none">To-do List</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Tasks & checklists</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('notes', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">📝</span>
+          <div>
+            <p class="text-sm font-medium leading-none">Notes & Formulas</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Quick revision</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('mcq', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">🧠</span>
+          <div class="flex items-center justify-between w-full">
+            <div>
+              <p class="text-sm font-medium leading-none">MCQ Practice</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Test yourself</p>
+            </div>
+            <span class="text-[9px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded border border-purple-500/30">New</span>
+          </div>
+        </button>
+
+        <button onclick="switchTab('countdown', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">⏳</span>
+          <div>
+            <p class="text-sm font-medium leading-none">Exam Countdown</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Upcoming exams</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('analytics', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">📈</span>
+          <div>
+            <p class="text-sm font-medium leading-none">Progress & Analytics</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Insights & reports</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('achievements', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">🏆</span>
+          <div>
+            <p class="text-sm font-medium leading-none">Achievements</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Badges & rewards</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('settings', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
+          <span class="text-lg">⚙️</span>
+          <div>
+            <p class="text-sm font-medium leading-none">Settings</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Profile & preferences</p>
+          </div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- User Profile Bottom -->
+    <div class="pt-3 border-t border-purple-900/30 flex items-center justify-between px-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-xs font-bold">L</div>
+        <div>
+          <p class="text-xs font-semibold">lulzark</p>
+          <p class="text-[10px] text-slate-400">lulzark@gmail.com</p>
+          <p class="text-[9px] text-emerald-400">● Online</p>
+        </div>
+      </div>
+      <button class="text-slate-400 hover:text-white text-sm">⚙️</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 flex flex-col overflow-y-auto">
+    <!-- Topbar -->
+    <header class="h-16 border-b border-purple-900/30 px-6 flex items-center justify-between bg-[#0b0a1a]/60 backdrop-blur">
+      <div class="flex items-center gap-2 bg-[#14132a] border border-purple-900/40 rounded-xl px-3 py-1.5 w-72">
+        <span class="text-slate-400 text-sm">🔍</span>
+        <input type="text" placeholder="Search anything..." class="bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none w-full" />
+        <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">⌘K</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button class="relative text-slate-300 hover:text-white">
+          🔔
+          <span class="absolute -top-1 -right-1 w-2 h-2 bg-pink-500 rounded-full"></span>
+        </button>
+        <button class="text-slate-300 hover:text-white">✨</button>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-400 flex items-center justify-center text-xs font-bold">U</div>
+      </div>
+    </header>
+
+    <!-- Dynamic Content Container -->
+    <div class="p-6 space-y-6 max-w-6xl w-full mx-auto">
+
+      <!-- Top Welcome Banner + Quick Focus Timer -->
+      <div class="purple-banner rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+        <div class="space-y-3 z-10">
+          <h2 class="text-3xl font-extrabold tracking-tight">Welcome back! 👋</h2>
+          <p class="text-purple-100 text-sm md:text-base">Your potential is endless. 🌈</p>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">🔥 5 day streak</span>
+            <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">⭐ Rank #1</span>
+            <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">🎯 3 goals completed</span>
+          </div>
+        </div>
+
+        <!-- Quick Focus Timer Box -->
+        <div class="bg-[#1e163b]/80 border border-white/15 rounded-2xl p-4 w-full md:w-56 text-center backdrop-blur-md z-10">
+          <p class="text-xs text-purple-200 font-medium">Quick Focus</p>
+          <p class="text-xs text-purple-200 font-medium mb-2">Timer</p>
+          <div class="text-2xl font-bold tracking-widest mb-3" id="mini-timer">25:00</div>
+          <div class="flex justify-center gap-2">
+            <button class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">▶</button>
+            <button class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">↻</button>
+            <button class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">🕒</span>
+            <span class="text-xs font-medium text-emerald-400">↑ +12%</span>
+          </div>
+          <p class="text-xs text-slate-400">Today's Study Time</p>
+          <p class="text-xl font-bold mt-1">2.5h</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center">🧠</span>
+            <span class="text-xs font-medium text-emerald-400">↑ +5%</span>
+          </div>
+          <p class="text-xs text-slate-400">Focus Score</p>
+          <p class="text-xl font-bold mt-1">8.5/10</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center">💖</span>
+            <span class="text-xs font-medium text-emerald-400">↑ +8%</span>
+          </div>
+          <p class="text-xs text-slate-400">Average Mood</p>
+          <p class="text-xl font-bold mt-1">8.2/10</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">🏆</span>
+            <span class="text-xs font-medium text-emerald-400">↑ +2</span>
+          </div>
+          <p class="text-xs text-slate-400">Achievements</p>
+          <p class="text-xl font-bold mt-1">12</p>
+        </div>
+      </div>
+
+      <!-- Section Content Preview (Updates when menu clicked) -->
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-bold mb-2" id="section-title">Dashboard Overview</h3>
+        <p class="text-sm text-slate-400" id="section-desc">
+          আপনার পড়াশোনার সবকিছু এক জায়গায় ট্র্যাক করুন। বাম পাশের মেনু থেকে যেকোনো ফিচারে যেতে পারেন।
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const tabData = {
+      dashboard: { title: "Dashboard Overview", desc: "আপনার আজকের পড়ার সারসংক্ষেপ, স্ট্রিক এবং দ্রুত ফোকাস টাইমার এখানে দেখা যাচ্ছে।" },
+      timer: { title: "Study Timer (Pomodoro)", desc: "25 মিনিট ফোকাস সেশন শুরু করুন এবং বিশ্রামের মাধ্যমে পড়ার গতি বাড়ান।" },
+      routine: { title: "My Routine", desc: "সকাল থেকে রাত পর্যন্ত আপনার ডেইলি স্টাডি রুটিন সাজিয়ে নিন।" },
+      todo: { title: "To-do List", desc: "আজকের সব টাস্ক ও অ্যাসাইনমেন্ট চেকলিস্ট আকারে সম্পন্ন করুন।" },
+      notes: { title: "Notes & Formulas", desc: "গুরুত্বপূর্ণ নোট, সূত্র ও দ্রুত রিভিশনের শর্টকাট এক জায়গায় রাখুন।" },
+      mcq: { title: "MCQ Practice", desc: "নিজেকে পরীক্ষা করার জন্য এমসিকিউ ও কুইজ সেট প্র্যাকটিস করুন।" },
+      countdown: { title: "Exam Countdown", desc: "আসন্ন পরীক্ষার তারিখ ও বাকি থাকা দিনের কাউন্টডাউন ট্র্যাক করুন।" },
+      analytics: { title: "Progress & Analytics", desc: "সাপ্তাহিক ও মাসিক পড়ার গ্রাফ, ফোকাস স্কোর ও উন্নতির রিপোর্ট দেখুন।" },
+      achievements: { title: "Achievements", desc: "আপনার অর্জিত ব্যাজ, স্ট্রিক এবং মাইলস্টোন কালেকশন দেখুন।" },
+      settings: { title: "Settings", desc: "প্রোফাইল, থিম, নোটিফিকেশন ও অ্যাপ্লিকেশনের সেটিংস পরিবর্তন করুন।" }
+    };
+
+    function switchTab(key, btn) {
+      document.querySelectorAll('#sidebar-menu button').forEach(b => {
+        b.classList.remove('menu-active');
+        b.classList.add('text-slate-300');
+      });
+      btn.classList.add('menu-active');
+      btn.classList.remove('text-slate-300');
+
+      document.getElementById('section-title').innerText = tabData[key].title;
+      document.getElementById('section-desc').innerText = tabData[key].desc;
+    }
+  </script>
+</body>
+</html>
