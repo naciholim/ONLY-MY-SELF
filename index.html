@@ -1,283 +1,2929 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyVerse - AI Study Platform</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #070714;
-      color: #ffffff;
-    }
-    .glass-card {
-      background: rgba(20, 19, 42, 0.75);
-      border: 1px solid rgba(139, 92, 246, 0.18);
-      backdrop-filter: blur(12px);
-    }
-    .purple-banner {
-      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 50%, #6d28d9 100%);
-      box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.5);
-    }
-    .menu-active {
-      background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%);
-      color: #fff;
-      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
-    }
-    .menu-item:hover:not(.menu-active) {
-      background: rgba(139, 92, 246, 0.12);
-    }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0b0a1a; }
-    ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 10px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#080B14" />
+<title>STUDY OS — Student Productivity Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============ STUDY OS — Premium Dark Neon UI ============ */
+:root{
+  --bg:#080B14; --bg2:#101727; --card:#151E30; --glass:rgba(21,30,48,.72);
+  --border:rgba(148,163,184,.14); --text:#FFFFFF; --muted:#94A3B8;
+  --success:#22C55E; --danger:#F43F5E; --warning:#F59E0B;
+  --blue:#368BFF; --purple:#A855F7; --accent:#A855F7; --accent2:#6366F1;
+  --radius:18px; --shadow:0 12px 32px rgba(0,0,0,.35);
+}
+[data-theme="light"]{
+  --bg:#F3F6FB; --bg2:#FFFFFF; --card:#FFFFFF; --glass:rgba(255,255,255,.84);
+  --border:rgba(15,23,42,.10); --text:#0F172A; --muted:#64748B;
+  --shadow:0 10px 26px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(54,139,255,.18), transparent 60%),
+    radial-gradient(800px 500px at -10% 20%, rgba(168,85,247,.16), transparent 60%),
+    var(--bg);
+  color:var(--text); min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img,canvas{max-width:100%}
+.hidden{display:none !important}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.fw{font-weight:700}
+.w-full{width:100%}
+.grad-text{background:linear-gradient(135deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.gap{gap:14px}.gap-sm{gap:8px}
+.stack{display:flex;flex-direction:column;gap:12px}
+::-webkit-scrollbar{width:7px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(168,85,247,.45);border-radius:20px}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff;font-size:16px;box-shadow:0 0 24px rgba(54,139,255,.35);flex-shrink:0}
+.logo-text{font-weight:800;letter-spacing:.4px;font-size:18px;line-height:1}
+.logo-text span{background:linear-gradient(135deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Shell */
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:258px;flex:0 0 258px;height:100vh;position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(16,23,39,.97),rgba(8,11,20,.97));border-right:1px solid var(--border);padding:18px 12px 14px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(14px);transition:width .25s,flex-basis .25s,padding .25s}
+.sidebar.collapsed{width:78px;flex-basis:78px;padding:18px 8px}
+.sidebar.collapsed .nav-label,.sidebar.collapsed .brand-text,.sidebar.collapsed .user-info,.sidebar.collapsed .nav-title,.sidebar.collapsed .user-card .btn{display:none}
+.sidebar.collapsed .nav-link{justify-content:center;padding:11px 8px}
+.sidebar.collapsed .logo{justify-content:center}
+.nav-title{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--muted);padding:4px 10px 0}
+.sidebar-nav{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding-right:2px}
+.nav-link{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;color:var(--muted);font-size:13px;font-weight:600;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.nav-link i{width:18px;text-align:center;font-size:14px;flex-shrink:0}
+.nav-link:hover{background:rgba(148,163,184,.08);color:var(--text)}
+.nav-link.active{background:linear-gradient(135deg,rgba(54,139,255,.18),rgba(168,85,247,.22));color:#fff;border-color:rgba(168,85,247,.35);box-shadow:0 0 22px rgba(168,85,247,.12)}
+[data-theme="light"] .nav-link.active{color:#0F172A}
+.user-card{border-top:1px solid var(--border);padding-top:12px;display:flex;align-items:center;gap:9px}
+.avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--blue),var(--accent));display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.small-avatar{width:30px;height:30px;font-size:12px}
+.user-info{min-width:0;flex:1}
+.user-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-email{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main-area{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:64px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;background:rgba(8,11,20,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+[data-theme="light"] .topbar{background:rgba(255,255,255,.85)}
+.topbar-title{font-size:15px;font-weight:800}
+.top-clock{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.top-profile{display:flex;align-items:center;gap:8px;background:transparent;border:0;color:var(--text);cursor:pointer;padding:4px 6px;border-radius:10px}
+.top-profile:hover{background:rgba(148,163,184,.08)}
+.topbar-name{font-size:12px;font-weight:700}
+.page-content{padding:24px;max-width:1400px;width:100%;margin:0 auto;flex:1;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Bottom nav */
+.bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(11,16,28,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;align-items:center}
+[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.95)}
+.bottom-nav a,.bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:10px;font-weight:700;background:transparent;border:0;padding:5px 2px;border-radius:10px;cursor:pointer}
+.bottom-nav i{font-size:16px}
+.bottom-nav a.active{color:var(--accent)}
+.mobile-only{display:none}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:45}
+.sidebar-overlay.show{display:block}
+
+/* Cards & components */
+.card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.card-pad{padding:18px}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.page-title{font-size:24px;font-weight:800;margin:0;letter-spacing:-.4px}
+.page-sub{font-size:12px;color:var(--muted);margin:5px 0 0}
+.section-title{font-size:14px;font-weight:800;margin:0 0 12px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.stat-card{padding:16px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600}
+.stat-value{font-size:23px;font-weight:800;margin-top:5px;letter-spacing:-.3px}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(54,139,255,.12);color:var(--blue);margin-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(148,163,184,.10);border:1px solid var(--border);font-size:11px;font-weight:600;color:var(--text)}
+.progress{height:8px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden}
+.progress-bar{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--accent));transition:width .35s ease}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:700;border:1px solid var(--border);background:rgba(148,163,184,.08);color:var(--muted);white-space:nowrap}
+.badge-high{color:#F43F5E;border-color:rgba(244,63,94,.35);background:rgba(244,63,94,.10)}
+.badge-medium{color:#F59E0B;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.10)}
+.badge-low{color:#22C55E;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.10)}
+.badge-danger{color:#F43F5E;border-color:rgba(244,63,94,.4);background:rgba(244,63,94,.10)}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:26px 12px;border:1px dashed var(--border);border-radius:14px}
+.link{color:var(--accent);font-weight:700}
+.link:hover{text-decoration:underline}
+
+/* Forms & buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff;box-shadow:0 8px 22px rgba(54,139,255,.22)}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.btn-ghost{background:rgba(148,163,184,.08);border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{background:rgba(148,163,184,.14)}
+.btn-danger{background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.4);color:#F43F5E}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:9px}
+.btn-icon{padding:8px;width:36px;height:36px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:rgba(8,11,20,.55);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none;transition:.2s}
+[data-theme="light"] input,[data-theme="light"] select,[data-theme="light"] textarea{background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
+input:disabled,select:disabled{opacity:.6}
+textarea{resize:vertical;min-height:96px;line-height:1.6}
+input[type="color"]{padding:4px;height:42px;width:56px;cursor:pointer}
+input[type="checkbox"]{width:auto;accent-color:var(--accent);cursor:pointer}
+.check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.form-error{font-size:12px;color:#F43F5E;font-weight:600;margin:0}
+.filter-btn{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(148,163,184,.08);border:1px solid var(--border);color:var(--muted);cursor:pointer}
+.filter-btn.active{background:linear-gradient(135deg,rgba(54,139,255,.2),rgba(168,85,247,.25));color:#fff;border-color:rgba(168,85,247,.35)}
+[data-theme="light"] .filter-btn.active{color:#0F172A}
+
+/* Dashboard */
+.welcome{position:relative;overflow:hidden;margin-bottom:18px}
+.welcome-title{font-size:26px;font-weight:800;margin:0 0 6px;letter-spacing:-.4px}
+.chart-box{height:190px;position:relative}
+.chart-box canvas{width:100%;height:100%;display:block}
+.quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.quick-action{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;background:rgba(148,163,184,.07);border:1px solid var(--border);font-size:12px;font-weight:700;transition:.2s}
+.quick-action:hover{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.3);transform:translateY(-1px)}
+.quick-action i{color:var(--accent)}
+.activity-list{display:flex;flex-direction:column;gap:10px}
+.activity-item{display:flex;gap:10px;align-items:flex-start}
+.activity-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(148,163,184,.10);flex-shrink:0;font-size:13px}
+.activity-text{font-size:12px;font-weight:600;line-height:1.45}
+.activity-time{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* Timer */
+.timer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:16px}
+.timer-card{display:flex;flex-direction:column;align-items:center;gap:14px}
+.mode-tabs{display:flex;gap:6px;background:rgba(148,163,184,.08);padding:4px;border-radius:999px}
+.mode-tab{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+.mode-tab.active{background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff}
+.mode-tab:disabled{opacity:.55;cursor:not-allowed}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.preset-btn{padding:6px 11px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(148,163,184,.08);border:1px solid var(--border);color:var(--muted);cursor:pointer}
+.preset-btn.active{background:rgba(168,85,247,.2);color:var(--accent);border-color:rgba(168,85,247,.4)}
+.timer-ring{width:230px;height:230px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p,0)*1%), rgba(148,163,184,.14) 0);transition:background .3s}
+.timer-face{width:196px;height:196px;border-radius:50%;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border)}
+.timer-time{font-size:40px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.timer-label{font-size:11px;color:var(--muted);font-weight:600;margin-top:4px}
+.timer-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.session-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border);font-size:12px}
+.session-item:last-child{border-bottom:0}
+.timer-side{display:flex;flex-direction:column;gap:16px}
+
+/* Subjects */
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.subject-card{padding:16px;border-top:3px solid var(--accent)}
+.subject-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.color-dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex-shrink:0}
+.subject-name{font-size:14px;font-weight:800}
+.subject-stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.subject-stats .pill{font-size:10px;padding:4px 8px}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.swatch{width:24px;height:24px;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.swatch:hover{border-color:#fff}
+
+/* Tasks */
+.task-item{padding:14px;display:flex;gap:12px;align-items:flex-start}
+.task-check{width:24px;height:24px;border-radius:8px;flex-shrink:0;cursor:pointer;border:2px solid var(--border);background:transparent;color:transparent;display:grid;place-items:center;font-size:11px;margin-top:1px}
+.task-check.checked{background:linear-gradient(135deg,var(--blue),var(--accent));border-color:transparent;color:#fff}
+.task-main{flex:1;min-width:0}
+.task-done .item-title{text-decoration:line-through;color:var(--muted)}
+.item-title{font-size:13px;font-weight:700;line-height:1.4;word-break:break-word}
+.task-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Routine */
+.routine-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.routine-day{padding:16px}
+.routine-day.today{border-color:rgba(168,85,247,.45);box-shadow:0 0 26px rgba(168,85,247,.10)}
+.day-title{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:10px}
+.routine-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border);font-size:12px}
+.routine-item:last-child{border-bottom:0}
+.time-pill{font-size:10px;font-weight:700;padding:4px 8px;border-radius:999px;background:rgba(54,139,255,.12);color:var(--blue);white-space:nowrap}
+.routine-check{width:22px;height:22px;border-radius:7px;border:2px solid var(--border);background:transparent;color:transparent;display:grid;place-items:center;font-size:10px;cursor:pointer;flex-shrink:0}
+.routine-check.checked{background:linear-gradient(135deg,var(--blue),var(--accent));border-color:transparent;color:#fff}
+
+/* Notes */
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.note-card{padding:16px;display:flex;flex-direction:column;gap:10px}
+.note-card.pinned{border-color:rgba(168,85,247,.45);box-shadow:0 0 24px rgba(168,85,247,.10)}
+.note-content{font-size:12px;line-height:1.65;color:var(--muted);background:rgba(8,11,20,.35);border:1px solid var(--border);border-radius:12px;padding:12px;word-break:break-word}
+[data-theme="light"] .note-content{background:rgba(15,23,42,.04)}
+.formula-content{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text)}
+.search-input{max-width:320px}
+
+/* MCQ */
+.mcq-question{font-size:16px;font-weight:800;line-height:1.5;margin:0 0 14px}
+.mcq-options{display:flex;flex-direction:column;gap:9px}
+.mcq-option{text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;background:rgba(148,163,184,.08);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:600;transition:.2s}
+.mcq-option:hover:not(:disabled){background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.35)}
+.mcq-option:disabled{cursor:default}
+.mcq-option.correct{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.55);color:#22C55E}
+.mcq-option.wrong{background:rgba(244,63,94,.16);border-color:rgba(244,63,94,.55);color:#F43F5E}
+.mcq-feedback{margin-top:14px;padding:12px;border-radius:12px;font-size:12px;font-weight:600;line-height:1.5;border:1px solid var(--border);background:rgba(148,163,184,.08)}
+.mcq-feedback.ok{color:#22C55E;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.10)}
+.mcq-feedback.bad{color:#F43F5E;border-color:rgba(244,63,94,.4);background:rgba(244,63,94,.10)}
+.result-score{font-size:46px;font-weight:800;letter-spacing:-1px}
+.result-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.result-item{padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(148,163,184,.05)}
+.history-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border);font-size:12px}
+.history-item:last-child{border-bottom:0}
+
+/* Analytics */
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.donut-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+.donut-canvas{width:190px;height:190px;flex-shrink:0}
+.legend-list{display:flex;flex-direction:column;gap:8px;min-width:150px;flex:1}
+.legend-item{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+.heatmap{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.heat-cell{aspect-ratio:1;border-radius:6px;background:rgba(148,163,184,.10);border:1px solid var(--border)}
+.heat-cell.l1{background:rgba(54,139,255,.28)}
+.heat-cell.l2{background:rgba(54,139,255,.50)}
+.heat-cell.l3{background:rgba(168,85,247,.65)}
+.heat-cell.l4{background:linear-gradient(135deg,var(--blue),var(--accent))}
+.heat-legend{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin-top:12px;justify-content:flex-end}
+.heat-legend span.box{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--border)}
+.heat-legend .b0{background:rgba(148,163,184,.10)}
+.heat-legend .b1{background:rgba(54,139,255,.28)}
+.heat-legend .b2{background:rgba(54,139,255,.50)}
+.heat-legend .b3{background:rgba(168,85,247,.65)}
+.heat-legend .b4{background:linear-gradient(135deg,var(--blue),var(--accent))}
+.subject-bar-row{margin-bottom:12px}
+.subject-bar-head{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px}
+
+/* Achievements */
+.level-card{margin-bottom:16px}
+.level-number{font-size:44px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ach-card{padding:16px;display:flex;flex-direction:column;gap:8px}
+.ach-card.ach-locked{opacity:.62;filter:saturate(.6)}
+.ach-icon{font-size:30px;line-height:1}
+.ach-card h3{margin:0;font-size:14px}
+.ach-card p{margin:0;font-size:11px;line-height:1.5}
+
+/* Exams */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.exam-card{padding:18px}
+.countdown-big{font-size:38px;font-weight:800;letter-spacing:-1px;margin:12px 0 2px;line-height:1}
+.countdown-big span{font-size:12px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+
+/* Settings */
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.setting-card{padding:18px}
+.setting-card h3{margin:0 0 14px;font-size:14px}
+.accent-swatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 16px rgba(0,0,0,.25)}
+.accent-swatch.active{border-color:#fff}
+
+/* Auth */
+#auth-root{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.auth-wrap{width:100%;max-width:1060px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.auth-hero h1{font-size:42px;line-height:1.08;margin:22px 0 12px;font-weight:800;letter-spacing:-.8px}
+.auth-hero p{color:var(--muted);font-size:14px;line-height:1.65;max-width:460px}
+.auth-features{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.auth-features li{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+.auth-features i{color:var(--accent);width:18px;text-align:center}
+.auth-card{padding:26px;border-radius:24px}
+.auth-card h2{font-size:22px;margin:0 0 6px;letter-spacing:-.3px}
+.auth-card .sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.auth-foot{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0}
+.question-box{font-size:12px;font-weight:600;color:var(--muted);background:rgba(148,163,184,.08);border:1px dashed var(--border);border-radius:12px;padding:10px 12px;line-height:1.5}
+
+/* Toast */
+#toast-container{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:300;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:min(420px,92vw)}
+.toast{background:rgba(15,23,42,.96);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:toastIn .25s ease;transition:opacity .25s,transform .25s}
+.toast.success{border-color:rgba(34,197,94,.45)}
+.toast.error{border-color:rgba(244,63,94,.55)}
+.toast.info{border-color:rgba(54,139,255,.45)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Responsive */
+@media (max-width:1020px){
+  .timer-grid,.grid-2,.analytics-grid,.settings-grid,.routine-week{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .mobile-only{display:inline-flex}
+  .desktop-only{display:none !important}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;flex-basis:280px;transform:translateX(-105%);transition:transform .25s ease;height:100vh}
+  .sidebar.open{transform:translateX(0)}
+  .bottom-nav{display:flex}
+  .page-content{padding:16px 14px 96px}
+  .page-title{font-size:21px}
+  .welcome-title{font-size:22px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .auth-wrap{grid-template-columns:1fr;gap:16px;max-width:460px}
+  .auth-hero h1{font-size:30px;margin-top:14px}
+  .auth-hero p{font-size:13px}
+  .auth-features{display:none}
+  .timer-ring{width:200px;height:200px}
+  .timer-face{width:170px;height:170px}
+  .timer-time{font-size:34px}
+  .heatmap{grid-template-columns:repeat(6,1fr)}
+  #toast-container{bottom:88px}
+}
+@media (max-width:420px){
+  .stat-value{font-size:19px}
+  .countdown-big{font-size:30px}
+}
+</style>
 </head>
-<body class="min-h-screen flex overflow-hidden">
+<body>
+<div id="toast-container"></div>
 
-  <!-- SIDEBAR -->
-  <aside class="w-64 bg-[#0b0a1a] border-r border-purple-900/30 flex flex-col justify-between p-4 shrink-0">
-    <div>
-      <!-- Logo -->
-      <div class="flex items-center gap-3 px-2 mb-6">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-400 flex items-center justify-center font-bold text-lg shadow-lg shadow-purple-500/30">
-          ⚡
-        </div>
-        <div>
-          <h1 class="font-bold text-base leading-tight bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">StudyVerse</h1>
-          <p class="text-[11px] text-slate-400">AI Study Platform</p>
-        </div>
-      </div>
+<!-- AUTH -->
+<div id="auth-root"></div>
 
-      <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider px-3 mb-2">Navigation</p>
-
-      <!-- Menu List (10 Items) -->
-      <nav class="space-y-1.5" id="sidebar-menu">
-        <button onclick="switchTab('dashboard', this)" class="menu-item menu-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition">
-          <span class="text-lg">📊</span>
-          <div>
-            <p class="text-sm font-semibold leading-none">Dashboard</p>
-            <p class="text-[11px] opacity-75 mt-0.5">Overview & analytics</p>
-          </div>
-        </button>
-
-        <button onclick="switchTab('timer', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">⏱️</span>
-          <div>
-            <p class="text-sm font-medium leading-none">Study Timer</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Focus & Pomodoro</p>
-          </div>
-        </button>
-
-        <button onclick="switchTab('routine', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">📅</span>
-          <div>
-            <p class="text-sm font-medium leading-none">My Routine</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Daily study schedule</p>
-          </div>
-        </button>
-
-        <button onclick="switchTab('todo', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">✅</span>
-          <div>
-            <p class="text-sm font-medium leading-none">To-do List</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Tasks & checklists</p>
-          </div>
-        </button>
-
-        <button onclick="switchTab('notes', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">📝</span>
-          <div>
-            <p class="text-sm font-medium leading-none">Notes & Formulas</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Quick revision</p>
-          </div>
-        </button>
-
-        <button onclick="switchTab('mcq', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">🧠</span>
-          <div class="flex items-center justify-between w-full">
-            <div>
-              <p class="text-sm font-medium leading-none">MCQ Practice</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">Test yourself</p>
-            </div>
-            <span class="text-[9px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded border border-purple-500/30">New</span>
-          </div>
-        </button>
-
-        <button onclick="switchTab('countdown', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">⏳</span>
-          <div>
-            <p class="text-sm font-medium leading-none">Exam Countdown</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Upcoming exams</p>
-          </div>
-        </button>
-
-        <button onclick="switchTab('analytics', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">📈</span>
-          <div>
-            <p class="text-sm font-medium leading-none">Progress & Analytics</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Insights & reports</p>
-          </div>
-        </button>
-
-        <button onclick="switchTab('achievements', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">🏆</span>
-          <div>
-            <p class="text-sm font-medium leading-none">Achievements</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Badges & rewards</p>
-          </div>
-        </button>
-
-        <button onclick="switchTab('settings', this)" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-300 transition">
-          <span class="text-lg">⚙️</span>
-          <div>
-            <p class="text-sm font-medium leading-none">Settings</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Profile & preferences</p>
-          </div>
-        </button>
+<!-- APP -->
+<div id="app-root" class="hidden">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="#/dashboard" class="logo">
+        <div class="logo-mark"><i class="fa-solid fa-bolt"></i></div>
+        <div class="logo-text">STUDY <span>OS</span></div>
+      </a>
+      <div class="nav-title">MENU</div>
+      <nav class="sidebar-nav">
+        <a href="#/dashboard" class="nav-link" data-route="dashboard"><i class="fa-solid fa-gauge-high"></i><span class="nav-label">Dashboard</span></a>
+        <a href="#/timer" class="nav-link" data-route="timer"><i class="fa-solid fa-stopwatch"></i><span class="nav-label">Study Timer</span></a>
+        <a href="#/subjects" class="nav-link" data-route="subjects"><i class="fa-solid fa-book-open"></i><span class="nav-label">My Subjects</span></a>
+        <a href="#/tasks" class="nav-link" data-route="tasks"><i class="fa-solid fa-list-check"></i><span class="nav-label">To-Do</span></a>
+        <a href="#/routine" class="nav-link" data-route="routine"><i class="fa-solid fa-calendar-days"></i><span class="nav-label">Study Routine</span></a>
+        <a href="#/notes" class="nav-link" data-route="notes"><i class="fa-solid fa-note-sticky"></i><span class="nav-label">Notes</span></a>
+        <a href="#/mcq" class="nav-link" data-route="mcq"><i class="fa-solid fa-circle-question"></i><span class="nav-label">MCQ Practice</span></a>
+        <a href="#/analytics" class="nav-link" data-route="analytics"><i class="fa-solid fa-chart-line"></i><span class="nav-label">Analytics</span></a>
+        <a href="#/achievements" class="nav-link" data-route="achievements"><i class="fa-solid fa-trophy"></i><span class="nav-label">Achievements</span></a>
+        <a href="#/exams" class="nav-link" data-route="exams"><i class="fa-solid fa-hourglass-half"></i><span class="nav-label">Exam Countdown</span></a>
+        <a href="#/settings" class="nav-link" data-route="settings"><i class="fa-solid fa-gear"></i><span class="nav-label">Settings</span></a>
       </nav>
-    </div>
-
-    <!-- User Profile Bottom -->
-    <div class="pt-3 border-t border-purple-900/30 flex items-center justify-between px-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-xs font-bold">L</div>
-        <div>
-          <p class="text-xs font-semibold">lulzark</p>
-          <p class="text-[10px] text-slate-400">lulzark@gmail.com</p>
-          <p class="text-[9px] text-emerald-400">● Online</p>
+      <div class="user-card">
+        <div class="avatar" id="sidebar-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">Student</div>
+          <div class="user-email" id="sidebar-email">student@example.com</div>
         </div>
-      </div>
-      <button class="text-slate-400 hover:text-white text-sm">⚙️</button>
-    </div>
-  </aside>
-
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 flex flex-col overflow-y-auto">
-    <!-- Topbar -->
-    <header class="h-16 border-b border-purple-900/30 px-6 flex items-center justify-between bg-[#0b0a1a]/60 backdrop-blur">
-      <div class="flex items-center gap-2 bg-[#14132a] border border-purple-900/40 rounded-xl px-3 py-1.5 w-72">
-        <span class="text-slate-400 text-sm">🔍</span>
-        <input type="text" placeholder="Search anything..." class="bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none w-full" />
-        <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">⌘K</span>
-      </div>
-
-      <div class="flex items-center gap-4">
-        <button class="relative text-slate-300 hover:text-white">
-          🔔
-          <span class="absolute -top-1 -right-1 w-2 h-2 bg-pink-500 rounded-full"></span>
+        <button class="btn btn-ghost btn-icon" id="sidebar-logout" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
         </button>
-        <button class="text-slate-300 hover:text-white">✨</button>
-        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-400 flex items-center justify-center text-xs font-bold">U</div>
       </div>
-    </header>
+    </aside>
 
-    <!-- Dynamic Content Container -->
-    <div class="p-6 space-y-6 max-w-6xl w-full mx-auto">
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
-      <!-- Top Welcome Banner + Quick Focus Timer -->
-      <div class="purple-banner rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
-        <div class="space-y-3 z-10">
-          <h2 class="text-3xl font-extrabold tracking-tight">Welcome back! 👋</h2>
-          <p class="text-purple-100 text-sm md:text-base">Your potential is endless. 🌈</p>
-
-          <div class="flex flex-wrap gap-2 pt-1">
-            <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">🔥 5 day streak</span>
-            <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">⭐ Rank #1</span>
-            <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-medium">🎯 3 goals completed</span>
-          </div>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="row gap-sm">
+          <button class="btn btn-ghost btn-icon mobile-only" id="menu-btn" title="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <button class="btn btn-ghost btn-icon desktop-only" id="sidebar-collapse" title="Collapse sidebar">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+          <div class="topbar-title" id="page-title">Dashboard</div>
         </div>
-
-        <!-- Quick Focus Timer Box -->
-        <div class="bg-[#1e163b]/80 border border-white/15 rounded-2xl p-4 w-full md:w-56 text-center backdrop-blur-md z-10">
-          <p class="text-xs text-purple-200 font-medium">Quick Focus</p>
-          <p class="text-xs text-purple-200 font-medium mb-2">Timer</p>
-          <div class="text-2xl font-bold tracking-widest mb-3" id="mini-timer">25:00</div>
-          <div class="flex justify-center gap-2">
-            <button class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">▶</button>
-            <button class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">↻</button>
-            <button class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">🔊</button>
-          </div>
+        <div class="row gap-sm">
+          <span class="top-clock desktop-only" data-clock></span>
+          <button class="top-profile" id="topbar-profile" title="Settings">
+            <div class="avatar small-avatar" id="topbar-avatar">U</div>
+            <span class="topbar-name desktop-only" id="topbar-name">Student</span>
+          </button>
+          <button class="btn btn-ghost btn-icon" id="topbar-logout" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
         </div>
-      </div>
-
-      <!-- 4 Stat Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">🕒</span>
-            <span class="text-xs font-medium text-emerald-400">↑ +12%</span>
-          </div>
-          <p class="text-xs text-slate-400">Today's Study Time</p>
-          <p class="text-xl font-bold mt-1">2.5h</p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center">🧠</span>
-            <span class="text-xs font-medium text-emerald-400">↑ +5%</span>
-          </div>
-          <p class="text-xs text-slate-400">Focus Score</p>
-          <p class="text-xl font-bold mt-1">8.5/10</p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center">💖</span>
-            <span class="text-xs font-medium text-emerald-400">↑ +8%</span>
-          </div>
-          <p class="text-xs text-slate-400">Average Mood</p>
-          <p class="text-xl font-bold mt-1">8.2/10</p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">🏆</span>
-            <span class="text-xs font-medium text-emerald-400">↑ +2</span>
-          </div>
-          <p class="text-xs text-slate-400">Achievements</p>
-          <p class="text-xl font-bold mt-1">12</p>
-        </div>
-      </div>
-
-      <!-- Section Content Preview (Updates when menu clicked) -->
-      <div class="glass-card rounded-2xl p-6">
-        <h3 class="text-lg font-bold mb-2" id="section-title">Dashboard Overview</h3>
-        <p class="text-sm text-slate-400" id="section-desc">
-          আপনার পড়াশোনার সবকিছু এক জায়গায় ট্র্যাক করুন। বাম পাশের মেনু থেকে যেকোনো ফিচারে যেতে পারেন।
-        </p>
-      </div>
-
+      </header>
+      <main id="page-content" class="page-content"></main>
     </div>
-  </main>
+  </div>
 
-  <script>
-    const tabData = {
-      dashboard: { title: "Dashboard Overview", desc: "আপনার আজকের পড়ার সারসংক্ষেপ, স্ট্রিক এবং দ্রুত ফোকাস টাইমার এখানে দেখা যাচ্ছে।" },
-      timer: { title: "Study Timer (Pomodoro)", desc: "25 মিনিট ফোকাস সেশন শুরু করুন এবং বিশ্রামের মাধ্যমে পড়ার গতি বাড়ান।" },
-      routine: { title: "My Routine", desc: "সকাল থেকে রাত পর্যন্ত আপনার ডেইলি স্টাডি রুটিন সাজিয়ে নিন।" },
-      todo: { title: "To-do List", desc: "আজকের সব টাস্ক ও অ্যাসাইনমেন্ট চেকলিস্ট আকারে সম্পন্ন করুন।" },
-      notes: { title: "Notes & Formulas", desc: "গুরুত্বপূর্ণ নোট, সূত্র ও দ্রুত রিভিশনের শর্টকাট এক জায়গায় রাখুন।" },
-      mcq: { title: "MCQ Practice", desc: "নিজেকে পরীক্ষা করার জন্য এমসিকিউ ও কুইজ সেট প্র্যাকটিস করুন।" },
-      countdown: { title: "Exam Countdown", desc: "আসন্ন পরীক্ষার তারিখ ও বাকি থাকা দিনের কাউন্টডাউন ট্র্যাক করুন।" },
-      analytics: { title: "Progress & Analytics", desc: "সাপ্তাহিক ও মাসিক পড়ার গ্রাফ, ফোকাস স্কোর ও উন্নতির রিপোর্ট দেখুন।" },
-      achievements: { title: "Achievements", desc: "আপনার অর্জিত ব্যাজ, স্ট্রিক এবং মাইলস্টোন কালেকশন দেখুন।" },
-      settings: { title: "Settings", desc: "প্রোফাইল, থিম, নোটিফিকেশন ও অ্যাপ্লিকেশনের সেটিংস পরিবর্তন করুন।" }
-    };
+  <nav class="bottom-nav">
+    <a href="#/dashboard" data-bottom-route="dashboard"><i class="fa-solid fa-gauge-high"></i><span>Home</span></a>
+    <a href="#/timer" data-bottom-route="timer"><i class="fa-solid fa-stopwatch"></i><span>Timer</span></a>
+    <a href="#/tasks" data-bottom-route="tasks"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a>
+    <a href="#/analytics" data-bottom-route="analytics"><i class="fa-solid fa-chart-line"></i><span>Stats</span></a>
+    <button id="bottom-menu-btn" type="button"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+  </nav>
+</div>
 
-    function switchTab(key, btn) {
-      document.querySelectorAll('#sidebar-menu button').forEach(b => {
-        b.classList.remove('menu-active');
-        b.classList.add('text-slate-300');
-      });
-      btn.classList.add('menu-active');
-      btn.classList.remove('text-slate-300');
+<script>
+/* ==================================================================
+   STUDY OS — All-in-one Student Productivity Platform
+   Single-file build · localStorage based user accounts & data
+   ================================================================== */
 
-      document.getElementById('section-title').innerText = tabData[key].title;
-      document.getElementById('section-desc').innerText = tabData[key].desc;
+/* ================= Utilities ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function dateKey(ts = Date.now()){
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function startOfDay(ts = Date.now()){
+  const d = new Date(ts); d.setHours(0,0,0,0); return d.getTime();
+}
+function escapeHtml(str = ''){
+  return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function formatMinutes(mins = 0){
+  const m = Math.max(0, Math.floor(Number(mins) || 0));
+  const h = Math.floor(m / 60), r = m % 60;
+  if (!h) return `${r}m`;
+  if (!r) return `${h}h`;
+  return `${h}h ${r}m`;
+}
+function formatClock(sec = 0){
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+  return `${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+}
+function formatDate(ts){
+  if (!ts) return '';
+  return new Date(ts).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+}
+function formatDateTime(ts){
+  if (!ts) return '';
+  return new Date(ts).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
+}
+function toLocalInput(ts){
+  if (!ts) return '';
+  const d = new Date(ts), p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function timeAgo(ts){
+  const diff = Math.max(0, Date.now() - ts);
+  if (diff < 60000) return 'just now';
+  if (diff < 3600000) return `${Math.floor(diff/60000)}m ago`;
+  if (diff < 86400000) return `${Math.floor(diff/3600000)}h ago`;
+  return `${Math.floor(diff/86400000)}d ago`;
+}
+function formatNoteContent(text = ''){
+  return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+}
+function toast(msg, type = 'success'){
+  let c = document.getElementById('toast-container');
+  if (!c){ c = document.createElement('div'); c.id = 'toast-container'; document.body.appendChild(c); }
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(6px)'; setTimeout(() => el.remove(), 260); }, 2800);
+}
+function sendNotification(title, body){
+  try { if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body }); } catch(_){}
+}
+
+/* ================= Constants ================= */
+const ACCENTS = {
+  purple: { name:'Neon Purple', a:'#A855F7', b:'#6366F1' },
+  blue:   { name:'Neon Blue',   a:'#368BFF', b:'#22D3EE' },
+  teal:   { name:'Cyber Teal',  a:'#2DD4BF', b:'#368BFF' },
+  pink:   { name:'Hot Pink',    a:'#F472B6', b:'#A855F7' },
+  green:  { name:'Matrix Green',a:'#22C55E', b:'#84CC16' }
+};
+const SECURITY_QUESTIONS = [
+  'What is your favorite subject?',
+  "What is your pet's name?",
+  'What city were you born in?',
+  'What is your favorite food?',
+  "What is your childhood best friend's name?"
+];
+const DEFAULT_SUBJECTS = [
+  { id:'physics',   name:'Physics',            color:'#368BFF' },
+  { id:'chemistry', name:'Chemistry',          color:'#A855F7' },
+  { id:'math',      name:'Higher Mathematics', color:'#22C55E' },
+  { id:'biology',   name:'Biology',            color:'#F43F5E' },
+  { id:'ict',       name:'ICT',                color:'#F59E0B' },
+  { id:'english',   name:'English',            color:'#06B6D4' },
+  { id:'bangla',    name:'Bangla',             color:'#EC4899' }
+];
+const ACHIEVEMENTS = [
+  { id:'a30',   minutes:30,   title:'First Step',       desc:'Study for 30 minutes', icon:'🌱' },
+  { id:'a60',   minutes:60,   title:'One Hour Club',    desc:'Study for 1 hour',     icon:'🔥' },
+  { id:'a120',  minutes:120,  title:'Focused Mind',     desc:'Study for 2 hours',    icon:'🧠' },
+  { id:'a300',  minutes:300,  title:'Deep Worker',      desc:'Study for 5 hours',    icon:'⚡' },
+  { id:'a600',  minutes:600,  title:'Study Pro',        desc:'Study for 10 hours',   icon:'🏅' },
+  { id:'a1200', minutes:1200, title:'Consistency King', desc:'Study for 20 hours',   icon:'👑' },
+  { id:'a3000', minutes:3000, title:'Mastermind',       desc:'Study for 50 hours',   icon:'💎' },
+  { id:'a6000', minutes:6000, title:'Study Legend',     desc:'Study for 100 hours',  icon:'🏆' }
+];
+const MCQ_BANK = {
+  physics: {
+    'Mechanics': [
+      { q:'What is the SI unit of force?', options:['Joule','Newton','Watt','Pascal'], ans:1, exp:'Force = mass × acceleration; unit is Newton (N).' },
+      { q:'Which law states F = ma?', options:["Newton's 1st Law","Newton's 2nd Law","Newton's 3rd Law","Hooke's Law"], ans:1, exp:'Newton’s second law: F = ma.' }
+    ],
+    'Electricity': [
+      { q:'SI unit of electric current?', options:['Volt','Ampere','Ohm','Coulomb'], ans:1, exp:'Current is measured in Amperes (A).' }
+    ]
+  },
+  chemistry: {
+    'Atomic Structure': [
+      { q:'Chemical formula of water?', options:['CO2','H2O','O2','NaCl'], ans:1, exp:'Water has 2 H and 1 O.' },
+      { q:'Which particle has no charge?', options:['Proton','Electron','Neutron','Ion'], ans:2, exp:'Neutrons are neutral.' }
+    ]
+  },
+  math: {
+    'Algebra': [
+      { q:'Value of √144?', options:['10','11','12','14'], ans:2, exp:'12 × 12 = 144.' },
+      { q:'Roots of x² - 5x + 6 = 0 are:', options:['2 and 3','1 and 6','-2 and -3','3 and 4'], ans:0, exp:'(x-2)(x-3)=0.' }
+    ],
+    'Geometry': [
+      { q:'Sum of angles in a triangle?', options:['90°','180°','270°','360°'], ans:1, exp:'Triangle angles sum to 180°.' }
+    ]
+  },
+  biology: {
+    'Cell Biology': [
+      { q:'Powerhouse of the cell?', options:['Nucleus','Mitochondria','Ribosome','Golgi body'], ans:1, exp:'Mitochondria produce ATP.' }
+    ]
+  },
+  ict: {
+    'Computer Basics': [
+      { q:'Which is an input device?', options:['Monitor','Printer','Keyboard','Speaker'], ans:2, exp:'Keyboard is used to input data.' },
+      { q:'1 KB equals how many bytes?', options:['1000','1024','512','2048'], ans:1, exp:'1 KB = 1024 bytes (binary).' }
+    ]
+  },
+  english: {
+    'Grammar': [
+      { q:'Choose the correct sentence:', options:['He go to school.','He goes to school.','He going school.','He gone school.'], ans:1, exp:'Third person singular takes “goes”.' }
+    ]
+  },
+  bangla: {
+    'ব্যাকরণ': [
+      { q:'“নদী” শব্দটি কোন লিঙ্গ?', options:['পুংলিঙ্গ','স্ত্রীলিঙ্গ','উভয়লিঙ্গ','নপুংসক'], ans:1, exp:'নদী স্ত্রীবাচক শব্দ।' }
+    ]
+  }
+};
+
+/* ================= Storage helpers ================= */
+const USERS_KEY = 'studyos_users_v1';
+const SESSION_KEY = 'studyos_session_v1';
+const DATA_PREFIX = 'studyos_data_v1_';
+const TIMER_PREFIX = 'studyos_timer_v1_';
+
+function rd(key, fallback){
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch(_){ return fallback; }
+}
+function wr(key, value){ try { localStorage.setItem(key, JSON.stringify(value)); } catch(_){} }
+function readSession(key){ try { return sessionStorage.getItem(key); } catch(_){ return null; } }
+
+/* ================= Password hashing ================= */
+async function hashText(text){
+  const str = String(text || '');
+  try {
+    if (window.crypto && crypto.subtle){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
     }
-  </script>
+  } catch(_){}
+  let h = 0;
+  for (let i = 0; i < str.length; i++){ h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
+  return 'fallback_' + Math.abs(h).toString(16);
+}
+
+/* ================= Users & Auth ================= */
+function getUsers(){ return rd(USERS_KEY, []); }
+function saveUsers(users){ wr(USERS_KEY, users); }
+function getUserById(id){ return getUsers().find(u => u.uid === id) || null; }
+function getUserByEmail(email){
+  const e = String(email || '').trim().toLowerCase();
+  return getUsers().find(u => u.email === e) || null;
+}
+
+const Auth = {
+  async register({ name, email, password, question, answer }){
+    name = String(name || '').trim();
+    email = String(email || '').trim().toLowerCase();
+    if (name.length < 2) throw new Error('Name must be at least 2 characters.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Enter a valid email address.');
+    if (!password || password.length < 6) throw new Error('Password must be at least 6 characters.');
+    if (!question || !answer || answer.trim().length < 2) throw new Error('Please set a security question and answer.');
+    const users = getUsers();
+    if (users.some(u => u.email === email)) throw new Error('An account with this email already exists.');
+    const user = {
+      uid: uid(), name, email,
+      passHash: await hashText(password),
+      securityQuestion: question,
+      securityAnswerHash: await hashText(answer.trim().toLowerCase()),
+      createdAt: Date.now()
+    };
+    users.push(user); saveUsers(users);
+    getData(user.uid);
+    this.setSession(user, true);
+    return user;
+  },
+  async login(email, password, remember = true){
+    const user = getUserByEmail(email);
+    if (!user) throw new Error('No account found with this email.');
+    const h = await hashText(password);
+    if (h !== user.passHash) throw new Error('Incorrect password.');
+    this.setSession(user, remember);
+    return user;
+  },
+  setSession(user, remember){
+    const sess = { uid: user.uid, remember: !!remember };
+    try {
+      if (remember){ localStorage.setItem(SESSION_KEY, JSON.stringify(sess)); sessionStorage.removeItem(SESSION_KEY); }
+      else { sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess)); localStorage.removeItem(SESSION_KEY); }
+    } catch(_){}
+  },
+  getCurrentUser(){
+    let raw = readSession(SESSION_KEY);
+    if (!raw){ try { raw = localStorage.getItem(SESSION_KEY); } catch(_){ raw = null; } }
+    if (!raw) return null;
+    try { return getUserById(JSON.parse(raw).uid); } catch(_){ return null; }
+  },
+  logout(){
+    try { sessionStorage.removeItem(SESSION_KEY); localStorage.removeItem(SESSION_KEY); } catch(_){}
+  },
+  getSecurityQuestion(email){
+    const u = getUserByEmail(email);
+    return u ? u.securityQuestion : null;
+  },
+  async resetPassword(email, answer, newPassword){
+    const user = getUserByEmail(email);
+    if (!user) throw new Error('No account found with this email.');
+    if (!newPassword || newPassword.length < 6) throw new Error('New password must be at least 6 characters.');
+    const ah = await hashText(String(answer || '').trim().toLowerCase());
+    if (ah !== user.securityAnswerHash) throw new Error('Security answer is incorrect.');
+    const users = getUsers();
+    const idx = users.findIndex(u => u.uid === user.uid);
+    users[idx].passHash = await hashText(newPassword);
+    saveUsers(users);
+    return true;
+  },
+  async changePassword(uidVal, current, next){
+    if (!next || next.length < 6) throw new Error('New password must be at least 6 characters.');
+    const users = getUsers();
+    const idx = users.findIndex(u => u.uid === uidVal);
+    if (idx < 0) throw new Error('Account not found.');
+    const ch = await hashText(current);
+    if (ch !== users[idx].passHash) throw new Error('Current password is incorrect.');
+    users[idx].passHash = await hashText(next);
+    saveUsers(users);
+    return true;
+  },
+  updateName(uidVal, name){
+    name = String(name || '').trim();
+    if (name.length < 2) throw new Error('Name must be at least 2 characters.');
+    const users = getUsers();
+    const idx = users.findIndex(u => u.uid === uidVal);
+    if (idx < 0) throw new Error('Account not found.');
+    users[idx].name = name;
+    saveUsers(users);
+    return users[idx];
+  },
+  async updateSecurity(uidVal, password, question, answer){
+    if (!question || !answer || answer.trim().length < 2) throw new Error('Please choose a question and enter an answer.');
+    const users = getUsers();
+    const idx = users.findIndex(u => u.uid === uidVal);
+    if (idx < 0) throw new Error('Account not found.');
+    const ph = await hashText(password);
+    if (ph !== users[idx].passHash) throw new Error('Current password is incorrect.');
+    users[idx].securityQuestion = question;
+    users[idx].securityAnswerHash = await hashText(answer.trim().toLowerCase());
+    saveUsers(users);
+    return users[idx];
+  }
+};
+
+/* ================= User data ================= */
+function defaultData(){
+  const now = Date.now();
+  return {
+    profile: { dailyGoal: 120, theme: 'dark', accent: 'purple', notifications: false, totalXP: 0, level: 1 },
+    subjects: DEFAULT_SUBJECTS.map(s => ({ ...s, createdAt: now })),
+    tasks: [], sessions: [], notes: [], routines: [], exams: [],
+    mcq: { history: [], customQuestions: [] },
+    achievements: {}, activities: [], createdAt: now
+  };
+}
+function dataKey(id){ return DATA_PREFIX + id; }
+function getData(id){
+  if (!id) return null;
+  let d = rd(dataKey(id), null);
+  if (!d){ d = defaultData(); wr(dataKey(id), d); }
+  const base = defaultData();
+  d.profile = { ...base.profile, ...(d.profile || {}) };
+  if (!Array.isArray(d.subjects)) d.subjects = base.subjects;
+  if (!Array.isArray(d.tasks)) d.tasks = [];
+  if (!Array.isArray(d.sessions)) d.sessions = [];
+  if (!Array.isArray(d.notes)) d.notes = [];
+  if (!Array.isArray(d.routines)) d.routines = [];
+  if (!Array.isArray(d.exams)) d.exams = [];
+  d.mcq = { history: [], customQuestions: [], ...(d.mcq || {}) };
+  if (!Array.isArray(d.mcq.history)) d.mcq.history = [];
+  if (!Array.isArray(d.mcq.customQuestions)) d.mcq.customQuestions = [];
+  d.achievements = d.achievements || {};
+  d.activities = Array.isArray(d.activities) ? d.activities : [];
+  return d;
+}
+function saveData(id, data){ if (id) wr(dataKey(id), data); }
+
+function calcLevel(xp){
+  let level = 1;
+  const total = Math.max(0, Number(xp) || 0);
+  while (total >= 30 * level * (level + 1)) level++;
+  return level;
+}
+function levelInfo(xp){
+  const total = Math.max(0, Number(xp) || 0);
+  const level = calcLevel(total);
+  const base = 30 * (level - 1) * level;
+  const next = 30 * level * (level + 1);
+  const span = Math.max(1, next - base);
+  return { level, total, base, next, xpInto: total - base, xpNeed: span, pct: Math.min(100, Math.round(((total - base)/span) * 100)) };
+}
+function addActivityTo(data, text, icon = '✨'){
+  if (!data) return;
+  data.activities = Array.isArray(data.activities) ? data.activities : [];
+  data.activities.unshift({ id: uid(), text, icon, time: Date.now() });
+  data.activities = data.activities.slice(0, 40);
+}
+function syncProgress(data){
+  if (!data) return [];
+  const total = (data.sessions || []).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+  data.profile.totalXP = total;
+  data.profile.level = calcLevel(total);
+  const unlocked = [];
+  data.achievements = data.achievements || {};
+  ACHIEVEMENTS.forEach(a => {
+    if (total >= a.minutes && !data.achievements[a.id]){
+      data.achievements[a.id] = Date.now();
+      unlocked.push(a);
+      addActivityTo(data, `Achievement unlocked: ${a.title}`, '🏆');
+    }
+  });
+  return unlocked;
+}
+function computeStreak(sessions = []){
+  const days = new Set(sessions.filter(s => (Number(s.minutes) || 0) > 0).map(s => dateKey(s.completedAt)));
+  if (!days.size) return 0;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const cursor = new Date(today);
+  if (!days.has(dateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let streak = 0;
+  while (days.has(dateKey(cursor))){ streak++; cursor.setDate(cursor.getDate() - 1); }
+  return streak;
+}
+
+const Store = {
+  user: null,
+  setUser(user){ this.user = user || null; },
+  get uid(){ return this.user ? this.user.uid : null; },
+  data(){ return getData(this.uid); },
+  save(data){ saveData(this.uid, data); },
+  sync(data){ return syncProgress(data); },
+  addActivity(text, icon = '✨'){
+    const d = this.data(); if (!d) return;
+    addActivityTo(d, text, icon); this.save(d);
+  },
+  addStudySession(session){
+    const d = this.data(); if (!d) return {};
+    if (d.sessions.some(s => s.id === session.id)){
+      this.clearTimerState();
+      return { duplicate: true };
+    }
+    const minutes = Math.max(0, Math.floor(Number(session.minutes) || 0));
+    if (minutes <= 0){ this.clearTimerState(); return { zero: true }; }
+    const subject = d.subjects.find(s => s.id === session.subjectId);
+    const rec = {
+      id: session.id,
+      subjectId: session.subjectId || null,
+      subjectName: subject ? subject.name : (session.subjectName || 'General'),
+      minutes, xp: minutes,
+      mode: session.mode || 'countdown',
+      startedAt: session.startedAt || Date.now(),
+      completedAt: Date.now()
+    };
+    d.sessions.push(rec);
+    const unlocked = syncProgress(d);
+    addActivityTo(d, `Completed ${minutes} min study session · ${rec.subjectName}`, '⏱️');
+    this.save(d);
+    this.clearTimerState();
+    return { session: rec, unlocked };
+  },
+  getTimerState(){ if (!this.uid) return null; return rd(TIMER_PREFIX + this.uid, null); },
+  saveTimerState(state){ if (this.uid) wr(TIMER_PREFIX + this.uid, state); },
+  clearTimerState(){
+    if (!this.uid) return;
+    try { localStorage.removeItem(TIMER_PREFIX + this.uid); } catch(_){}
+  },
+  resetData(){
+    if (!this.uid) return null;
+    try { localStorage.removeItem(dataKey(this.uid)); localStorage.removeItem(TIMER_PREFIX + this.uid); } catch(_){}
+    return getData(this.uid);
+  }
+};
+
+/* ================= Theme ================= */
+function applyTheme(theme = 'dark', accent = 'purple'){
+  const a = ACCENTS[accent] || ACCENTS.purple;
+  document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.style.setProperty('--accent', a.a);
+  document.documentElement.style.setProperty('--accent2', a.b);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F3F6FB' : '#080B14');
+}
+
+/* ================= Canvas charts ================= */
+function drawBarChart(canvas, labels = [], values = []){
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(240, rect.width || 320);
+  const h = Math.max(160, rect.height || 190);
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+  const style = getComputedStyle(document.documentElement);
+  const accent = style.getPropertyValue('--accent').trim() || '#A855F7';
+  const blue = style.getPropertyValue('--blue').trim() || '#368BFF';
+  const muted = style.getPropertyValue('--muted').trim() || '#94A3B8';
+  const border = style.getPropertyValue('--border').trim() || 'rgba(148,163,184,.14)';
+
+  const padL = 8, padR = 8, padT = 24, padB = 28;
+  const chartW = w - padL - padR, chartH = h - padT - padB;
+  const max = Math.max(1, ...values);
+
+  ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.setLineDash([4,5]);
+  for (let i = 0; i <= 3; i++){
+    const y = padT + (chartH / 3) * i;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  const n = Math.max(1, values.length);
+  const step = chartW / n;
+  const bw = Math.min(38, step * 0.55);
+
+  values.forEach((v, i) => {
+    const val = Number(v) || 0;
+    const barH = (val / max) * chartH;
+    const x = padL + step * i + (step - bw) / 2;
+    const y = padT + chartH - barH;
+    const grad = ctx.createLinearGradient(0, y, 0, padT + chartH);
+    grad.addColorStop(0, accent); grad.addColorStop(1, blue);
+    ctx.fillStyle = grad;
+    const r = Math.min(6, bw / 2);
+    ctx.beginPath();
+    ctx.moveTo(x, y + barH);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.lineTo(x + bw - r, y);
+    ctx.quadraticCurveTo(x + bw, y, x + bw, y + r);
+    ctx.lineTo(x + bw, y + barH);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = muted;
+    ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(labels[i] || '', x + bw / 2, h - 8);
+    if (val > 0){
+      ctx.fillStyle = accent; ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`${Math.round(val)}m`, x + bw / 2, y - 6);
+    }
+  });
+}
+
+function drawDonut(canvas, items = [], centerText = '0h', centerSub = 'Total Study'){
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const size = Math.max(170, Math.min(rect.width || 190, rect.height || 190));
+  canvas.width = size * dpr; canvas.height = size * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr); ctx.clearRect(0, 0, size, size);
+
+  const style = getComputedStyle(document.documentElement);
+  const text = style.getPropertyValue('--text').trim() || '#fff';
+  const muted = style.getPropertyValue('--muted').trim() || '#94A3B8';
+
+  const cx = size / 2, cy = size / 2, r = size * 0.37, lw = size * 0.14;
+  const total = items.reduce((a, x) => a + (Number(x.value) || 0), 0);
+
+  ctx.lineWidth = lw;
+  ctx.strokeStyle = 'rgba(148,163,184,.14)';
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+
+  if (total > 0){
+    let start = -Math.PI / 2;
+    items.forEach(it => {
+      const val = Number(it.value) || 0;
+      if (!val) return;
+      const angle = (val / total) * Math.PI * 2;
+      ctx.strokeStyle = it.color || '#A855F7';
+      ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.arc(cx, cy, r, start, start + angle); ctx.stroke();
+      start += angle;
+    });
+  }
+  ctx.fillStyle = text; ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(centerText, cx, cy - 4);
+  ctx.fillStyle = muted; ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(centerSub, cx, cy + 16);
+}
+
+/* ================= Global UI state ================= */
+const APP_ROUTES = ['dashboard','timer','subjects','tasks','routine','notes','mcq','analytics','achievements','exams','settings'];
+const PAGE_TITLES = {
+  dashboard:'Dashboard', timer:'Study Timer', subjects:'My Subjects', tasks:'To-Do',
+  routine:'Study Routine', notes:'Notes', mcq:'MCQ Practice', analytics:'Analytics',
+  achievements:'Achievements', exams:'Exam Countdown', settings:'Settings'
+};
+let currentRoute = 'dashboard';
+let editingSubjectId = null, editingTaskId = null, editingRoutineId = null, editingNoteId = null, editingExamId = null;
+let taskStatusFilter = 'all', taskSubjectFilter = 'all';
+let noteSearch = '', noteSubjectFilter = 'all';
+const timerDraft = { mode: 'countdown', duration: 25, subjectId: null };
+const mcq = { view:'setup', subjectId:null, topic:'all', questions:[], index:0, score:0, answered:false, selected:null, results:[], customOpen:false, editingCustomId:null };
+
+/* ================= Clocks ================= */
+function updateClocks(){
+  const time = new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', second:'2-digit' });
+  $$('[data-clock]').forEach(el => el.textContent = time);
+}
+
+/* ================= Timer engine ================= */
+let timerInterval = null;
+function getElapsed(state){
+  if (!state) return 0;
+  if (!state.running) return Number(state.elapsedSec) || 0;
+  return (Number(state.elapsedSec) || 0) + Math.max(0, (Date.now() - state.lastTick) / 1000);
+}
+function updateTimerDisplay(){
+  const disp = document.getElementById('timer-display');
+  if (!disp) return;
+  const ring = document.getElementById('timer-ring');
+  const status = document.getElementById('timer-status');
+  const st = Store.getTimerState();
+  let sec = 0, pct = 0, label = 'Ready';
+  if (st){
+    const elapsed = getElapsed(st);
+    if (st.mode === 'countdown'){
+      const target = st.targetMinutes * 60;
+      sec = Math.max(0, target - elapsed);
+      pct = Math.min(100, (elapsed / Math.max(1, target)) * 100);
+      label = st.running ? 'Focusing…' : 'Paused';
+    } else {
+      sec = elapsed;
+      pct = ((elapsed % 60) / 60) * 100;
+      label = st.running ? 'Stopwatch running…' : 'Paused';
+    }
+  } else {
+    if (timerDraft.mode === 'countdown'){ sec = (Number(timerDraft.duration) || 25) * 60; label = 'Countdown ready'; }
+    else { sec = 0; label = 'Stopwatch ready'; }
+  }
+  disp.textContent = formatClock(sec);
+  if (ring) ring.style.setProperty('--p', pct.toFixed(1));
+  if (status) status.textContent = label;
+}
+function tickTimer(){
+  if (!Store.uid) return;
+  const st = Store.getTimerState();
+  if (!st || !st.running) return;
+  const now = Date.now();
+  const delta = Math.max(0, (now - st.lastTick) / 1000);
+  st.elapsedSec = (Number(st.elapsedSec) || 0) + delta;
+  st.lastTick = now;
+  if (st.mode === 'countdown' && st.elapsedSec >= st.targetMinutes * 60){
+    finalizeSession(st.targetMinutes, st);
+    return;
+  }
+  Store.saveTimerState(st);
+  updateTimerDisplay();
+}
+function startTimerEngine(){
+  stopTimerEngine();
+  if (!Store.uid) return;
+  const st = Store.getTimerState();
+  if (st && st.running){ st.lastTick = Date.now(); Store.saveTimerState(st); }
+  timerInterval = setInterval(tickTimer, 1000);
+}
+function stopTimerEngine(){ if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
+
+function finalizeSession(minutes, state){
+  const subject = (Store.data().subjects || []).find(s => s.id === state.subjectId);
+  const res = Store.addStudySession({
+    id: state.id,
+    subjectId: state.subjectId,
+    subjectName: subject ? subject.name : (state.subjectName || 'General'),
+    minutes,
+    mode: state.mode,
+    startedAt: state.startedAt
+  });
+  if (res.duplicate){ toast('This session was already saved.', 'info'); return; }
+  if (res.zero){ toast('No completed minutes to save.', 'info'); return; }
+
+  toast(`Session saved: +${res.session.minutes} XP`, 'success');
+  const notif = Store.data().profile.notifications;
+  if (notif) sendNotification('Study session complete', `+${res.session.minutes} XP · ${res.session.subjectName}`);
+  (res.unlocked || []).forEach(a => {
+    toast(`🏆 Achievement unlocked: ${a.title}`, 'success');
+    if (notif) sendNotification('Achievement unlocked', `${a.title} — ${a.desc}`);
+  });
+  window.dispatchEvent(new CustomEvent('studyos:session', { detail: res }));
+}
+
+/* ================= Auth UI ================= */
+function brandLogo(){
+  return `<div class="logo"><div class="logo-mark"><i class="fa-solid fa-bolt"></i></div><div class="logo-text">STUDY <span>OS</span></div></div>`;
+}
+function authShell(inner){
+  return `
+  <div class="auth-wrap">
+    <div class="auth-hero">
+      ${brandLogo()}
+      <h1>Your all-in-one <span class="grad-text">Study OS</span></h1>
+      <p>Plan routines, focus with the study timer, track subjects, practice MCQs, and level up your learning — all in one premium dashboard.</p>
+      <ul class="auth-features">
+        <li><i class="fa-solid fa-stopwatch"></i> Pomodoro & stopwatch with XP per completed minute</li>
+        <li><i class="fa-solid fa-chart-line"></i> Real analytics, streaks & achievements</li>
+        <li><i class="fa-solid fa-shield-halved"></i> Private local account & user-specific data</li>
+      </ul>
+    </div>
+    <div class="auth-card card card-pad">${inner}</div>
+  </div>`;
+}
+function showAuthUI(mode){
+  const root = document.getElementById('auth-root');
+  document.getElementById('app-root').classList.add('hidden');
+  root.classList.remove('hidden');
+  if (mode === 'register') renderRegister(root);
+  else if (mode === 'forgot') renderForgot(root);
+  else renderLogin(root);
+}
+function showAuthError(form, msg){
+  const el = form.querySelector('.form-error');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('hidden', !msg);
+}
+function setBtnBusy(btn, busy, label){
+  if (!btn) return;
+  if (busy){ btn.dataset.old = btn.innerHTML; btn.disabled = true; btn.innerHTML = label || 'Please wait…'; }
+  else { btn.disabled = false; if (btn.dataset.old) btn.innerHTML = btn.dataset.old; }
+}
+function renderLogin(root){
+  root.innerHTML = authShell(`
+    <h2>Welcome back</h2>
+    <p class="sub">Login to continue your study journey.</p>
+    <form id="login-form" class="stack" novalidate>
+      <div class="field"><label>Email</label><input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="field"><label>Password</label><input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
+      <div class="row between">
+        <label class="check"><input type="checkbox" id="login-remember" checked> Remember me</label>
+        <a href="#/forgot" class="link">Forgot password?</a>
+      </div>
+      <p class="form-error hidden"></p>
+      <button type="submit" class="btn btn-primary w-full"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+      <p class="auth-foot">New to STUDY OS? <a href="#/register" class="link">Create an account</a></p>
+    </form>
+  `);
+  const form = root.querySelector('#login-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showAuthError(form, '');
+    const email = form.querySelector('#login-email').value.trim();
+    const password = form.querySelector('#login-password').value;
+    const remember = form.querySelector('#login-remember').checked;
+    if (!email || !password) return showAuthError(form, 'Please enter your email and password.');
+    const btn = form.querySelector('button[type="submit"]');
+    setBtnBusy(btn, true, 'Logging in…');
+    try {
+      const user = await Auth.login(email, password, remember);
+      toast(`Welcome back, ${user.name}!`, 'success');
+      enterApp(user);
+    } catch (err){ showAuthError(form, err.message || 'Login failed.'); }
+    finally { setBtnBusy(btn, false); }
+  });
+}
+function renderRegister(root){
+  root.innerHTML = authShell(`
+    <h2>Create your account</h2>
+    <p class="sub">Set up your private STUDY OS profile.</p>
+    <form id="register-form" class="stack" novalidate>
+      <div class="field"><label>Full name</label><input id="reg-name" type="text" autocomplete="name" placeholder="Your name" required></div>
+      <div class="field"><label>Email</label><input id="reg-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="form-grid">
+        <div class="field"><label>Password</label><input id="reg-password" type="password" autocomplete="new-password" placeholder="Min 6 characters" required></div>
+        <div class="field"><label>Confirm password</label><input id="reg-confirm" type="password" autocomplete="new-password" placeholder="Repeat password" required></div>
+      </div>
+      <div class="field"><label>Security question</label>
+        <select id="reg-question">${SECURITY_QUESTIONS.map(q => `<option value="${escapeHtml(q)}">${escapeHtml(q)}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>Security answer</label><input id="reg-answer" type="text" placeholder="Used to reset your password" required></div>
+      <p class="form-error hidden"></p>
+      <button type="submit" class="btn btn-primary w-full"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+      <p class="auth-foot">Already have an account? <a href="#/login" class="link">Login</a></p>
+    </form>
+  `);
+  const form = root.querySelector('#register-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showAuthError(form, '');
+    const name = form.querySelector('#reg-name').value.trim();
+    const email = form.querySelector('#reg-email').value.trim();
+    const password = form.querySelector('#reg-password').value;
+    const confirm = form.querySelector('#reg-confirm').value;
+    const question = form.querySelector('#reg-question').value;
+    const answer = form.querySelector('#reg-answer').value.trim();
+    if (!name || !email || !password || !answer) return showAuthError(form, 'Please fill in all fields.');
+    if (password.length < 6) return showAuthError(form, 'Password must be at least 6 characters.');
+    if (password !== confirm) return showAuthError(form, 'Passwords do not match.');
+    const btn = form.querySelector('button[type="submit"]');
+    setBtnBusy(btn, true, 'Creating account…');
+    try {
+      const user = await Auth.register({ name, email, password, question, answer });
+      toast(`Welcome to STUDY OS, ${user.name}!`, 'success');
+      enterApp(user);
+    } catch (err){ showAuthError(form, err.message || 'Registration failed.'); }
+    finally { setBtnBusy(btn, false); }
+  });
+}
+function renderForgot(root){
+  root.innerHTML = authShell(`
+    <h2>Reset password</h2>
+    <p class="sub">Verify your security answer to set a new password.</p>
+    <form id="forgot-form" class="stack" novalidate>
+      <div class="field"><label>Email</label><input id="forgot-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="question-box" id="forgot-question">Enter your registered email to load your security question.</div>
+      <div class="field"><label>Security answer</label><input id="forgot-answer" type="text" placeholder="Your answer" required></div>
+      <div class="form-grid">
+        <div class="field"><label>New password</label><input id="forgot-password" type="password" autocomplete="new-password" placeholder="Min 6 characters" required></div>
+        <div class="field"><label>Confirm new password</label><input id="forgot-confirm" type="password" autocomplete="new-password" placeholder="Repeat password" required></div>
+      </div>
+      <p class="form-error hidden"></p>
+      <button type="submit" class="btn btn-primary w-full"><i class="fa-solid fa-key"></i> Reset Password</button>
+      <p class="auth-foot"><a href="#/login" class="link">Back to login</a></p>
+    </form>
+  `);
+  const form = root.querySelector('#forgot-form');
+  const emailInput = form.querySelector('#forgot-email');
+  const qBox = form.querySelector('#forgot-question');
+  emailInput.addEventListener('blur', () => {
+    const email = emailInput.value.trim();
+    if (!email) return;
+    const q = Auth.getSecurityQuestion(email);
+    qBox.textContent = q ? `Security question: ${q}` : 'No account found for this email.';
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showAuthError(form, '');
+    const email = emailInput.value.trim();
+    const answer = form.querySelector('#forgot-answer').value.trim();
+    const pass = form.querySelector('#forgot-password').value;
+    const confirm = form.querySelector('#forgot-confirm').value;
+    if (!email || !answer || !pass) return showAuthError(form, 'Please fill in all fields.');
+    if (pass.length < 6) return showAuthError(form, 'Password must be at least 6 characters.');
+    if (pass !== confirm) return showAuthError(form, 'Passwords do not match.');
+    const btn = form.querySelector('button[type="submit"]');
+    setBtnBusy(btn, true, 'Resetting…');
+    try {
+      await Auth.resetPassword(email, answer, pass);
+      toast('Password reset successfully. Please login.', 'success');
+      location.hash = '#/login';
+    } catch (err){ showAuthError(form, err.message || 'Password reset failed.'); }
+    finally { setBtnBusy(btn, false); }
+  });
+}
+
+/* ================= App shell ================= */
+function showApp(){
+  document.getElementById('auth-root').classList.add('hidden');
+  document.getElementById('app-root').classList.remove('hidden');
+  updateUserUI();
+}
+function updateUserUI(){
+  const u = Store.user; if (!u) return;
+  const initial = (u.name || 'U').trim().charAt(0).toUpperCase() || 'U';
+  $('#sidebar-avatar').textContent = initial;
+  $('#topbar-avatar').textContent = initial;
+  $('#sidebar-name').textContent = u.name;
+  $('#sidebar-email').textContent = u.email;
+  $('#topbar-name').textContent = u.name;
+}
+function openMobileSidebar(){
+  $('#sidebar').classList.add('open');
+  $('#sidebar-overlay').classList.add('show');
+}
+function closeMobileSidebar(){
+  $('#sidebar').classList.remove('open');
+  $('#sidebar-overlay').classList.remove('show');
+}
+function enterApp(user){
+  Store.setUser(user);
+  const d = Store.data();
+  const unlocked = syncProgress(d);
+  if (unlocked.length) Store.save(d);
+  applyTheme(d.profile.theme, d.profile.accent);
+  updateUserUI();
+  startTimerEngine();
+  const raw = location.hash.replace(/^#\/?/, '');
+  if (!APP_ROUTES.includes(raw)) location.hash = '#/dashboard';
+  else handleRoute();
+}
+function logout(){
+  const st = Store.getTimerState();
+  if (st && st.running){
+    st.elapsedSec = getElapsed(st);
+    st.running = false;
+    st.lastTick = Date.now();
+    Store.saveTimerState(st);
+  }
+  stopTimerEngine();
+  Auth.logout();
+  Store.setUser(null);
+  location.hash = '#/login';
+}
+function handleRoute(){
+  const route = location.hash.replace(/^#\/?/, '').split('?')[0] || '';
+  if (!Store.user){
+    const authMode = ['login','register','forgot'].includes(route) ? route : 'login';
+    if (route !== authMode){ location.hash = '#/' + authMode; return; }
+    showAuthUI(authMode);
+    return;
+  }
+  if (['login','register','forgot',''].includes(route)){ location.hash = '#/dashboard'; return; }
+  if (!APP_ROUTES.includes(route)){ location.hash = '#/dashboard'; return; }
+  showApp();
+  setActivePage(route);
+}
+function setActivePage(route){
+  currentRoute = route;
+  $$('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.route === route));
+  $$('.bottom-nav a').forEach(a => a.classList.toggle('active', a.dataset.bottomRoute === route));
+  $('#page-title').textContent = PAGE_TITLES[route] || 'Dashboard';
+  closeMobileSidebar();
+  refreshPage();
+}
+function refreshPage(){
+  const root = document.getElementById('page-content');
+  const map = {
+    dashboard: renderDashboard, timer: renderTimer, subjects: renderSubjects,
+    tasks: renderTasks, routine: renderRoutine, notes: renderNotes,
+    mcq: renderMCQ, analytics: renderAnalytics, achievements: renderAchievements,
+    exams: renderExams, settings: renderSettings
+  };
+  const fn = map[currentRoute];
+  if (fn) fn(root);
+}
+
+/* ================= Dashboard ================= */
+function renderDashboard(root){
+  const data = Store.data(); if (!data) return;
+  const sessions = data.sessions || [];
+  const tasks = data.tasks || [];
+  const now = new Date();
+  const todayStart = startOfDay(now.getTime());
+  const todaySessions = sessions.filter(s => s.completedAt >= todayStart);
+  const todayMins = todaySessions.reduce((a, s) => a + (s.minutes || 0), 0);
+  const goal = data.profile.dailyGoal || 120;
+  const pct = Math.min(100, Math.round((todayMins / Math.max(1, goal)) * 100));
+  const totalMins = sessions.reduce((a, s) => a + (s.minutes || 0), 0);
+  const totalHours = (totalMins / 60).toFixed(1);
+  const todayK = dateKey();
+  const doneToday = tasks.filter(t => t.done && t.completedAt && dateKey(t.completedAt) === todayK).length;
+  const pending = tasks.filter(t => !t.done).length;
+  const streak = computeStreak(sessions);
+  const lvl = levelInfo(totalMins);
+  const name = escapeHtml(Store.user?.name || 'Student');
+
+  const days = [];
+  for (let i = 6; i >= 0; i--){
+    const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - i);
+    days.push({ key: dateKey(d), label: d.toLocaleDateString('en-US', { weekday:'short' }), mins: 0 });
+  }
+  const map = Object.fromEntries(days.map(d => [d.key, d]));
+  sessions.forEach(s => { const k = dateKey(s.completedAt); if (map[k]) map[k].mins += (s.minutes || 0); });
+
+  const dateStr = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+  const activities = (data.activities || []).slice(0, 6);
+
+  root.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">${dateStr} · <span data-clock></span></p>
+      </div>
+      <div class="head-actions">
+        <a href="#/timer" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> Start Study</a>
+      </div>
+    </div>
+
+    <div class="welcome card card-pad">
+      <div class="row between wrap gap">
+        <div>
+          <h2 class="welcome-title">Welcome back, <span class="grad-text">${name}</span>! 👋</h2>
+          <p class="muted" style="margin:0;font-size:13px">Your potential is endless. Keep your streak alive.</p>
+          <div class="row gap-sm wrap" style="margin-top:12px">
+            <span class="pill">🔥 ${streak} day streak</span>
+            <span class="pill">⭐ Level ${lvl.level}</span>
+            <span class="pill">⚡ ${totalMins} XP</span>
+          </div>
+        </div>
+        <a href="#/timer" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start Timer</a>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
+        <div class="stat-label">Today's Study Time</div>
+        <div class="stat-value">${formatMinutes(todayMins)}</div>
+        <div class="stat-sub">${todaySessions.length} session${todaySessions.length === 1 ? '' : 's'} today</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <div class="stat-label">Daily Study Goal</div>
+        <div class="stat-value">${formatMinutes(goal)}</div>
+        <div class="stat-sub">${pct}% complete</div>
+        <div class="progress" style="margin-top:8px"><div class="progress-bar" style="width:${pct}%"></div></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+        <div class="stat-label">Total Study Hours</div>
+        <div class="stat-value">${totalHours}h</div>
+        <div class="stat-sub">${totalMins} XP total</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+        <div class="stat-label">Today's Completed Tasks</div>
+        <div class="stat-value">${doneToday}</div>
+        <div class="stat-sub">${pending} pending overall</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+        <div class="stat-label">Current Study Streak</div>
+        <div class="stat-value">${streak} day${streak === 1 ? '' : 's'}</div>
+        <div class="stat-sub">${streak ? 'Keep it going!' : 'Start a session to begin'}</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card card-pad">
+        <div class="row between" style="margin-bottom:10px">
+          <h3 class="section-title" style="margin:0">Weekly Study Progress</h3>
+          <span class="muted small">Last 7 days</span>
+        </div>
+        <div class="chart-box"><canvas id="dash-week-chart"></canvas></div>
+      </div>
+      <div class="card card-pad">
+        <h3 class="section-title">Recent Activities</h3>
+        ${activities.length ? `
+          <div class="activity-list">
+            ${activities.map(a => `
+              <div class="activity-item">
+                <div class="activity-icon">${a.icon || '✨'}</div>
+                <div>
+                  <div class="activity-text">${escapeHtml(a.text)}</div>
+                  <div class="activity-time">${timeAgo(a.time)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>` : `<div class="empty">No activity yet. Start a study session or add a task!</div>`}
+      </div>
+    </div>
+
+    <div class="card card-pad" style="margin-top:16px">
+      <h3 class="section-title">Quick Actions</h3>
+      <div class="quick-actions">
+        <a href="#/timer" class="quick-action"><i class="fa-solid fa-stopwatch"></i> Start Study Timer</a>
+        <a href="#/tasks" class="quick-action"><i class="fa-solid fa-plus"></i> Add a Task</a>
+        <a href="#/notes" class="quick-action"><i class="fa-solid fa-note-sticky"></i> New Note / Formula</a>
+        <a href="#/mcq" class="quick-action"><i class="fa-solid fa-circle-question"></i> Practice MCQ</a>
+      </div>
+    </div>
+  `;
+
+  requestAnimationFrame(() => {
+    drawBarChart(root.querySelector('#dash-week-chart'), days.map(d => d.label), days.map(d => d.mins));
+  });
+  updateClocks();
+}
+
+/* ================= Study Timer ================= */
+function renderTimer(root){
+  const data = Store.data(); if (!data) return;
+  const subjects = data.subjects || [];
+  if (!subjects.length){
+    root.innerHTML = `
+      <div class="page-head"><div><h1 class="page-title">Study Timer</h1><p class="page-sub">Earn 1 XP for every completed study minute</p></div></div>
+      <div class="card card-pad empty">Add a subject first to start a study session. <a href="#/subjects" class="link">Go to My Subjects</a></div>`;
+    return;
+  }
+  if (!timerDraft.subjectId || !subjects.some(s => s.id === timerDraft.subjectId)) timerDraft.subjectId = subjects[0].id;
+  const st = Store.getTimerState();
+  if (st){
+    timerDraft.mode = st.mode;
+    if (st.mode === 'countdown') timerDraft.duration = st.targetMinutes;
+    timerDraft.subjectId = st.subjectId;
+  }
+  const active = !!st;
+  const todayStart = startOfDay();
+  const todaySessions = (data.sessions || []).filter(s => s.completedAt >= todayStart);
+  const todayMins = todaySessions.reduce((a, s) => a + (s.minutes || 0), 0);
+  const history = (data.sessions || []).slice().sort((a, b) => b.completedAt - a.completedAt).slice(0, 8);
+
+  let subjectOptions = subjects.map(s => `<option value="${s.id}" ${s.id === timerDraft.subjectId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+  if (active && !subjects.some(s => s.id === st.subjectId)){
+    subjectOptions += `<option value="${escapeHtml(st.subjectId || '')}" selected>${escapeHtml(st.subjectName || 'Subject')}</option>`;
+  }
+
+  root.innerHTML = `
+    <div class="page-head">
+      <div><h1 class="page-title">Study Timer</h1><p class="page-sub">Earn 1 XP for every fully completed study minute</p></div>
+    </div>
+    <div class="timer-grid">
+      <div class="card card-pad timer-card">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab ${timerDraft.mode === 'countdown' ? 'active' : ''}" data-mode="countdown" ${active ? 'disabled' : ''}>Countdown</button>
+          <button type="button" class="mode-tab ${timerDraft.mode === 'stopwatch' ? 'active' : ''}" data-mode="stopwatch" ${active ? 'disabled' : ''}>Stopwatch</button>
+        </div>
+        <div class="form-grid w-full">
+          <div class="field">
+            <label>Subject</label>
+            <select id="timer-subject" ${active ? 'disabled' : ''}>${subjectOptions}</select>
+          </div>
+          <div class="field" style="${timerDraft.mode === 'stopwatch' ? 'display:none' : ''}">
+            <label>Duration (minutes · 1–600)</label>
+            <input id="timer-duration" type="number" min="1" max="600" value="${Number(timerDraft.duration) || 25}" ${active ? 'disabled' : ''}>
+          </div>
+        </div>
+        ${!active && timerDraft.mode === 'countdown' ? `
+          <div class="preset-row">
+            ${[15,25,45,60].map(m => `<button type="button" class="preset-btn ${Number(timerDraft.duration) === m ? 'active' : ''}" data-preset="${m}">${m}m</button>`).join('')}
+          </div>` : ''}
+        <div class="timer-ring" id="timer-ring" style="--p:0">
+          <div class="timer-face">
+            <div class="timer-time" id="timer-display">25:00</div>
+            <div class="timer-label" id="timer-status">Ready</div>
+          </div>
+        </div>
+        <div class="timer-actions">
+          ${active ? `
+            <button type="button" class="btn btn-primary" id="timer-toggle">
+              <i class="fa-solid ${st.running ? 'fa-pause' : 'fa-play'}"></i> ${st.running ? 'Pause' : 'Resume'}
+            </button>
+            <button type="button" class="btn btn-ghost" id="timer-finish"><i class="fa-solid fa-flag-checkered"></i> Finish & Save</button>
+            <button type="button" class="btn btn-danger" id="timer-reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+          ` : `
+            <button type="button" class="btn btn-primary" id="timer-start"><i class="fa-solid fa-play"></i> Start</button>
+          `}
+        </div>
+        <p class="muted small" style="margin:0">XP is awarded only for completed study minutes; paused time never counts.</p>
+      </div>
+
+      <div class="timer-side">
+        <div class="card card-pad">
+          <h3 class="section-title">Today</h3>
+          <div class="row between"><span class="muted small">Completed sessions</span><b>${todaySessions.length}</b></div>
+          <div class="row between" style="margin-top:6px"><span class="muted small">Study time</span><b>${formatMinutes(todayMins)}</b></div>
+          <div class="row between" style="margin-top:6px"><span class="muted small">XP earned today</span><b>+${todayMins} XP</b></div>
+        </div>
+        <div class="card card-pad">
+          <h3 class="section-title">Recent Sessions</h3>
+          ${history.length ? history.map(s => `
+            <div class="session-item">
+              <div>
+                <div class="fw">${escapeHtml(s.subjectName || 'General')}</div>
+                <div class="muted small">${formatDateTime(s.completedAt)} · ${s.mode === 'stopwatch' ? 'Stopwatch' : 'Countdown'}</div>
+              </div>
+              <div class="badge">+${s.minutes} XP</div>
+            </div>`).join('') : `<div class="empty">No sessions yet.</div>`}
+        </div>
+      </div>
+    </div>
+  `;
+
+  updateTimerDisplay();
+
+  const subjectSel = root.querySelector('#timer-subject');
+  const durationInput = root.querySelector('#timer-duration');
+
+  root.querySelectorAll('.mode-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (Store.getTimerState()) return;
+      timerDraft.mode = btn.dataset.mode;
+      renderTimer(root);
+    });
+  });
+  if (subjectSel) subjectSel.addEventListener('change', () => { if (!Store.getTimerState()) timerDraft.subjectId = subjectSel.value; });
+  if (durationInput) durationInput.addEventListener('input', () => {
+    if (Store.getTimerState()) return;
+    timerDraft.duration = Number(durationInput.value) || 25;
+    updateTimerDisplay();
+  });
+  root.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (Store.getTimerState()) return;
+      const m = Number(btn.dataset.preset);
+      timerDraft.duration = m;
+      if (durationInput) durationInput.value = m;
+      root.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.preset) === m));
+      updateTimerDisplay();
+    });
+  });
+
+  const startBtn = root.querySelector('#timer-start');
+  if (startBtn) startBtn.addEventListener('click', () => {
+    const subjectId = subjectSel ? subjectSel.value : timerDraft.subjectId;
+    const subject = (Store.data().subjects || []).find(s => s.id === subjectId);
+    if (!subject) return toast('Please select a subject.', 'error');
+    let duration = 0;
+    if (timerDraft.mode === 'countdown'){
+      duration = parseInt(durationInput ? durationInput.value : timerDraft.duration, 10);
+      if (!Number.isFinite(duration) || duration < 1 || duration > 600) return toast('Duration must be between 1 and 600 minutes.', 'error');
+    }
+    const state = {
+      id: uid(), mode: timerDraft.mode,
+      targetMinutes: timerDraft.mode === 'countdown' ? duration : 0,
+      subjectId: subject.id, subjectName: subject.name,
+      elapsedSec: 0, running: true, lastTick: Date.now(), startedAt: Date.now()
+    };
+    Store.saveTimerState(state);
+    renderTimer(root);
+  });
+
+  const toggleBtn = root.querySelector('#timer-toggle');
+  if (toggleBtn) toggleBtn.addEventListener('click', () => {
+    const s = Store.getTimerState(); if (!s) return;
+    if (s.running){ s.elapsedSec = getElapsed(s); s.running = false; s.lastTick = Date.now(); }
+    else { s.running = true; s.lastTick = Date.now(); }
+    Store.saveTimerState(s);
+    renderTimer(root);
+  });
+
+  const finishBtn = root.querySelector('#timer-finish');
+  if (finishBtn) finishBtn.addEventListener('click', () => {
+    const s = Store.getTimerState(); if (!s) return;
+    const elapsed = getElapsed(s);
+    let minutes = Math.floor(elapsed / 60);
+    if (s.mode === 'countdown') minutes = Math.min(minutes, s.targetMinutes);
+    if (minutes < 1) return toast('Study at least 1 full minute before saving.', 'error');
+    finalizeSession(minutes, s);
+  });
+
+  const resetBtn = root.querySelector('#timer-reset');
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    if (!confirm('Reset this session? No XP will be awarded.')) return;
+    Store.clearTimerState();
+    toast('Session reset. No XP awarded.', 'info');
+    renderTimer(root);
+  });
+}
+
+/* ================= Subjects ================= */
+const SWATCHES = ['#368BFF','#A855F7','#22C55E','#F43F5E','#F59E0B','#06B6D4','#EC4899','#8B5CF6'];
+function renderSubjects(root){
+  const data = Store.data(); if (!data) return;
+  const edit = editingSubjectId ? data.subjects.find(s => s.id === editingSubjectId) : null;
+  const name = edit ? edit.name : '';
+  const color = edit ? edit.color : '#368BFF';
+  const totalMinsAll = (data.sessions || []).reduce((a, s) => a + (s.minutes || 0), 0);
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">My Subjects</h1><p class="page-sub">Track time and progress for each subject</p></div></div>
+
+    <div class="card card-pad">
+      <h3 class="section-title">${edit ? 'Edit Subject' : 'Add Subject'}</h3>
+      <form id="subject-form" class="form-grid" novalidate>
+        <div class="field">
+          <label>Subject name</label>
+          <input id="subject-name" type="text" maxlength="40" value="${escapeHtml(name)}" placeholder="e.g. Physics" required>
+        </div>
+        <div class="field">
+          <label>Color</label>
+          <div class="row gap-sm wrap">
+            <input id="subject-color" type="color" value="${color}">
+            <div class="swatches">
+              ${SWATCHES.map(c => `<button type="button" class="swatch" data-color="${c}" style="background:${c}" title="${c}"></button>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <div class="row gap-sm">
+            <button type="submit" class="btn btn-primary">${edit ? 'Update Subject' : 'Add Subject'}</button>
+            ${edit ? `<button type="button" id="subject-cancel" class="btn btn-ghost">Cancel</button>` : ''}
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="subject-grid">
+      ${data.subjects.length ? data.subjects.map(s => {
+        const mins = (data.sessions || []).filter(x => x.subjectId === s.id).reduce((a, x) => a + (x.minutes || 0), 0);
+        const subjTasks = (data.tasks || []).filter(t => t.subjectId === s.id);
+        const doneTasks = subjTasks.filter(t => t.done).length;
+        const notesCount = (data.notes || []).filter(n => n.subjectId === s.id).length;
+        const pct = totalMinsAll ? Math.round((mins / totalMinsAll) * 100) : 0;
+        return `
+          <div class="card subject-card" style="border-top-color:${s.color}">
+            <div class="subject-head">
+              <div class="row gap-sm">
+                <span class="color-dot" style="background:${s.color}"></span>
+                <div class="subject-name">${escapeHtml(s.name)}</div>
+              </div>
+              <div class="row gap-sm">
+                <button class="btn btn-ghost btn-sm" data-edit="${s.id}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-danger btn-sm" data-del="${s.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="subject-stats">
+              <span class="pill">⏱ ${formatMinutes(mins)}</span>
+              <span class="pill">✅ ${doneTasks}/${subjTasks.length} tasks</span>
+              <span class="pill">📝 ${notesCount} notes</span>
+            </div>
+            <div class="progress"><div class="progress-bar" style="width:${pct}%;background:${s.color}"></div></div>
+            <div class="row between small muted" style="margin-top:6px">
+              <span>${pct}% of total study time</span><span>${formatMinutes(mins)}</span>
+            </div>
+          </div>`;
+      }).join('') : `<div class="empty" style="grid-column:1/-1">No subjects yet. Add your first subject above.</div>`}
+    </div>
+  `;
+
+  const form = root.querySelector('#subject-form');
+  const colorInput = root.querySelector('#subject-color');
+  root.querySelectorAll('.swatch').forEach(btn => btn.addEventListener('click', () => { colorInput.value = btn.dataset.color; }));
+  const cancelBtn = root.querySelector('#subject-cancel');
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { editingSubjectId = null; renderSubjects(root); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameVal = form.querySelector('#subject-name').value.trim();
+    const colorVal = colorInput.value || '#368BFF';
+    if (nameVal.length < 2) return toast('Subject name must be at least 2 characters.', 'error');
+    const d = Store.data();
+    const duplicate = d.subjects.some(s => s.id !== editingSubjectId && s.name.toLowerCase() === nameVal.toLowerCase());
+    if (duplicate) return toast('A subject with this name already exists.', 'error');
+    if (editingSubjectId){
+      const subj = d.subjects.find(s => s.id === editingSubjectId);
+      if (subj){ subj.name = nameVal; subj.color = colorVal; addActivityTo(d, `Updated subject: ${nameVal}`, '📚'); }
+      editingSubjectId = null;
+      Store.save(d); toast('Subject updated.', 'success');
+    } else {
+      d.subjects.push({ id: uid(), name: nameVal, color: colorVal, createdAt: Date.now() });
+      addActivityTo(d, `Added subject: ${nameVal}`, '📚');
+      Store.save(d); toast('Subject added.', 'success');
+    }
+    renderSubjects(root);
+  });
+
+  root.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => { editingSubjectId = btn.dataset.edit; renderSubjects(root); }));
+  root.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.del;
+    const subj = Store.data().subjects.find(s => s.id === id);
+    if (!confirm(`Delete subject "${subj ? subj.name : ''}"? Existing sessions/tasks/notes will remain.`)) return;
+    const d = Store.data();
+    d.subjects = d.subjects.filter(s => s.id !== id);
+    addActivityTo(d, `Deleted subject: ${subj ? subj.name : ''}`, '🗑️');
+    Store.save(d);
+    if (editingSubjectId === id) editingSubjectId = null;
+    toast('Subject deleted.', 'info');
+    renderSubjects(root);
+  }));
+}
+
+/* ================= To-Do ================= */
+const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
+function renderTasks(root){
+  const data = Store.data(); if (!data) return;
+  const tasks = data.tasks || [];
+  const subjects = data.subjects || [];
+  const edit = editingTaskId ? tasks.find(t => t.id === editingTaskId) : null;
+  const subjectMap = Object.fromEntries(subjects.map(s => [s.id, s]));
+  const subjectOptions = (selected) => `<option value="">General</option>` +
+    subjects.map(s => `<option value="${s.id}" ${s.id === selected ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+
+  const todayK = dateKey();
+  const doneToday = tasks.filter(t => t.done && t.completedAt && dateKey(t.completedAt) === todayK).length;
+  const dueTodayPending = tasks.filter(t => !t.done && t.deadline && dateKey(t.deadline) === todayK).length;
+  const totalToday = doneToday + dueTodayPending;
+  const dailyPct = totalToday ? Math.round((doneToday / totalToday) * 100) : 0;
+
+  let list = tasks.slice();
+  if (taskSubjectFilter !== 'all') list = list.filter(t => (t.subjectId || '') === taskSubjectFilter);
+  if (taskStatusFilter === 'pending') list = list.filter(t => !t.done);
+  if (taskStatusFilter === 'completed') list = list.filter(t => t.done);
+  list.sort((a, b) => {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    const pr = (PRIORITY_RANK[a.priority] ?? 1) - (PRIORITY_RANK[b.priority] ?? 1);
+    if (pr) return pr;
+    const da = a.deadline || Infinity, db = b.deadline || Infinity;
+    if (da !== db) return da - db;
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">To-Do List</h1><p class="page-sub">Track your daily academic tasks</p></div></div>
+
+    <div class="card card-pad">
+      <h3 class="section-title">${edit ? 'Edit Task' : 'Add Task'}</h3>
+      <form id="task-form" class="stack" novalidate>
+        <div class="form-grid">
+          <div class="field" style="grid-column:span 2">
+            <label>Task</label>
+            <input id="task-text" type="text" maxlength="160" value="${edit ? escapeHtml(edit.text) : ''}" placeholder="e.g. Complete Physics Chapter 4 notes" required>
+          </div>
+          <div class="field"><label>Subject</label><select id="task-subject">${subjectOptions(edit ? (edit.subjectId || '') : '')}</select></div>
+          <div class="field"><label>Priority</label>
+            <select id="task-priority">
+              <option value="High" ${edit?.priority === 'High' ? 'selected' : ''}>High</option>
+              <option value="Medium" ${!edit || edit.priority === 'Medium' ? 'selected' : ''}>Medium</option>
+              <option value="Low" ${edit?.priority === 'Low' ? 'selected' : ''}>Low</option>
+            </select>
+          </div>
+          <div class="field"><label>Deadline (optional)</label>
+            <input id="task-deadline" type="datetime-local" value="${edit && edit.deadline ? toLocalInput(edit.deadline) : ''}">
+          </div>
+        </div>
+        <div class="row gap-sm wrap">
+          <button type="submit" class="btn btn-primary">${edit ? 'Update Task' : 'Add Task'}</button>
+          ${edit ? `<button type="button" id="task-cancel" class="btn btn-ghost">Cancel</button>` : ''}
+        </div>
+      </form>
+    </div>
+
+    <div class="card card-pad" style="margin-top:16px">
+      <div class="row between wrap gap-sm">
+        <div><div class="small muted">Daily task progress</div><div class="fw">${doneToday}/${totalToday} today</div></div>
+        <div class="small muted">${tasks.filter(t => !t.done).length} pending overall</div>
+      </div>
+      <div class="progress" style="margin-top:10px"><div class="progress-bar" style="width:${dailyPct}%"></div></div>
+    </div>
+
+    <div class="row between wrap gap" style="margin-top:16px">
+      <div class="filter-row">
+        <button class="filter-btn ${taskStatusFilter === 'all' ? 'active' : ''}" data-filter="all">All</button>
+        <button class="filter-btn ${taskStatusFilter === 'pending' ? 'active' : ''}" data-filter="pending">Pending</button>
+        <button class="filter-btn ${taskStatusFilter === 'completed' ? 'active' : ''}" data-filter="completed">Completed</button>
+      </div>
+      <select id="task-subject-filter" style="max-width:220px">
+        <option value="all" ${taskSubjectFilter === 'all' ? 'selected' : ''}>All subjects</option>
+        <option value="" ${taskSubjectFilter === '' ? 'selected' : ''}>General</option>
+        ${subjects.map(s => `<option value="${s.id}" ${taskSubjectFilter === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="stack" style="margin-top:14px">
+      ${list.length ? list.map(t => {
+        const subj = t.subjectId ? subjectMap[t.subjectId] : null;
+        const sColor = subj ? subj.color : '#64748B';
+        const sName = subj ? subj.name : (t.subjectId ? 'Deleted subject' : 'General');
+        const overdue = !t.done && t.deadline && t.deadline < Date.now();
+        return `
+          <div class="card task-item ${t.done ? 'task-done' : ''}">
+            <button type="button" class="task-check ${t.done ? 'checked' : ''}" data-toggle="${t.id}" title="Toggle complete">
+              <i class="fa-solid fa-check"></i>
+            </button>
+            <div class="task-main">
+              <div class="item-title">${escapeHtml(t.text)}</div>
+              <div class="task-meta">
+                <span class="badge" style="color:${sColor};border-color:${sColor}55">${escapeHtml(sName)}</span>
+                <span class="badge badge-${(t.priority || 'Medium').toLowerCase()}">${escapeHtml(t.priority || 'Medium')}</span>
+                ${t.deadline ? `<span class="badge ${overdue ? 'badge-danger' : ''}"><i class="fa-regular fa-clock"></i> ${formatDateTime(t.deadline)}${overdue ? ' · overdue' : ''}</span>` : ''}
+              </div>
+            </div>
+            <div class="row gap-sm">
+              <button class="btn btn-ghost btn-sm" data-edit="${t.id}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-danger btn-sm" data-del="${t.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>`;
+      }).join('') : `<div class="empty">No tasks match your filter. Add a task above.</div>`}
+    </div>
+  `;
+
+  const form = root.querySelector('#task-form');
+  const cancelBtn = root.querySelector('#task-cancel');
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { editingTaskId = null; renderTasks(root); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = form.querySelector('#task-text').value.trim();
+    const subjectId = form.querySelector('#task-subject').value || null;
+    const priority = form.querySelector('#task-priority').value;
+    const dlVal = form.querySelector('#task-deadline').value;
+    const deadline = dlVal ? new Date(dlVal).getTime() : null;
+    if (!text) return toast('Please enter a task.', 'error');
+    if (dlVal && !Number.isFinite(deadline)) return toast('Invalid deadline.', 'error');
+    const d = Store.data();
+    if (editingTaskId){
+      const t = d.tasks.find(x => x.id === editingTaskId);
+      if (t){ t.text = text; t.subjectId = subjectId; t.priority = priority; t.deadline = deadline; t.updatedAt = Date.now(); }
+      addActivityTo(d, `Updated task: ${text}`, '📝');
+      editingTaskId = null;
+      Store.save(d); toast('Task updated.', 'success');
+    } else {
+      d.tasks.unshift({ id: uid(), text, subjectId, priority, deadline, done: false, createdAt: Date.now() });
+      addActivityTo(d, `Added task: ${text}`, '➕');
+      Store.save(d); toast('Task added.', 'success');
+    }
+    renderTasks(root);
+  });
+
+  root.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => { taskStatusFilter = btn.dataset.filter; renderTasks(root); }));
+  const sf = root.querySelector('#task-subject-filter');
+  if (sf) sf.addEventListener('change', () => { taskSubjectFilter = sf.value; renderTasks(root); });
+
+  root.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.toggle;
+    const d = Store.data();
+    const t = d.tasks.find(x => x.id === id); if (!t) return;
+    t.done = !t.done;
+    if (t.done){ t.completedAt = Date.now(); addActivityTo(d, `Completed task: ${t.text}`, '✅'); }
+    else t.completedAt = null;
+    Store.save(d);
+    renderTasks(root);
+  }));
+  root.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => { editingTaskId = btn.dataset.edit; renderTasks(root); }));
+  root.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.del;
+    if (!confirm('Delete this task?')) return;
+    const d = Store.data();
+    d.tasks = d.tasks.filter(x => x.id !== id);
+    Store.save(d); toast('Task deleted.', 'info');
+    if (editingTaskId === id) editingTaskId = null;
+    renderTasks(root);
+  }));
+}
+
+/* ================= Study Routine ================= */
+const ROUTINE_DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function timeToMins(t){
+  const [h, m] = String(t || '0:0').split(':').map(Number);
+  return (h || 0) * 60 + (m || 0);
+}
+function renderRoutine(root){
+  const data = Store.data(); if (!data) return;
+  const subjects = data.subjects || [];
+  const routines = data.routines || [];
+  const subjectMap = Object.fromEntries(subjects.map(s => [s.id, s]));
+  const todayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+  const todayK = dateKey();
+  const edit = editingRoutineId ? routines.find(r => r.id === editingRoutineId) : null;
+
+  const subjectOptions = (sel) => subjects.map(s => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+
+  const todayRoutines = routines.filter(r => r.day === todayName).sort((a, b) => timeToMins(a.start) - timeToMins(b.start));
+  const doneCount = todayRoutines.filter(r => (r.completedDates || []).includes(todayK)).length;
+
+  const renderRoutineItem = (r, showToggle) => {
+    const subj = subjectMap[r.subjectId];
+    const color = subj ? subj.color : '#64748B';
+    const done = (r.completedDates || []).includes(todayK);
+    return `
+      <div class="routine-item">
+        <div class="row gap-sm" style="min-width:0">
+          ${showToggle ? `
+            <button type="button" class="routine-check ${done ? 'checked' : ''}" data-routine-toggle="${r.id}" title="Mark today's session complete">
+              <i class="fa-solid fa-check"></i>
+            </button>` : ''}
+          <div style="min-width:0">
+            <div class="fw">${escapeHtml(subj ? subj.name : 'Subject')}</div>
+            <div class="muted small">${escapeHtml(r.topic || 'Study session')}</div>
+          </div>
+        </div>
+        <div class="row gap-sm">
+          <span class="time-pill">${escapeHtml(r.start)} – ${escapeHtml(r.end)}</span>
+          <button class="btn btn-ghost btn-sm" data-routine-edit="${r.id}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+          <button class="btn btn-danger btn-sm" data-routine-del="${r.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>`;
+  };
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">Study Routine</h1><p class="page-sub">Plan your weekly study schedule</p></div></div>
+
+    <div class="card card-pad">
+      <h3 class="section-title">${edit ? 'Edit Session' : 'Add Study Session'}</h3>
+      <form id="routine-form" class="form-grid" novalidate>
+        <div class="field"><label>Day</label>
+          <select id="routine-day">${ROUTINE_DAYS.map(d => `<option value="${d}" ${(edit ? edit.day : todayName) === d ? 'selected' : ''}>${d}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Subject</label><select id="routine-subject">${subjectOptions(edit ? edit.subjectId : (subjects[0]?.id || ''))}</select></div>
+        <div class="field"><label>Start time</label><input id="routine-start" type="time" value="${edit ? edit.start : '08:00'}" required></div>
+        <div class="field"><label>End time</label><input id="routine-end" type="time" value="${edit ? edit.end : '09:00'}" required></div>
+        <div class="field"><label>Topic (optional)</label><input id="routine-topic" type="text" maxlength="80" value="${edit ? escapeHtml(edit.topic || '') : ''}" placeholder="e.g. Chapter 3 practice"></div>
+        <div class="field"><label>&nbsp;</label>
+          <div class="row gap-sm">
+            <button type="submit" class="btn btn-primary">${edit ? 'Update' : 'Add Session'}</button>
+            ${edit ? `<button type="button" id="routine-cancel" class="btn btn-ghost">Cancel</button>` : ''}
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card card-pad" style="margin-top:16px">
+      <div class="row between wrap gap-sm">
+        <div>
+          <h3 class="section-title" style="margin-bottom:2px">Today · ${todayName}</h3>
+          <div class="muted small">${todayRoutines.length ? `${doneCount}/${todayRoutines.length} sessions completed` : 'No sessions scheduled today'}</div>
+        </div>
+        ${todayRoutines.length ? `<div class="progress" style="width:180px"><div class="progress-bar" style="width:${Math.round(doneCount/todayRoutines.length*100)}%"></div></div>` : ''}
+      </div>
+      <div style="margin-top:12px">
+        ${todayRoutines.length ? todayRoutines.map(r => renderRoutineItem(r, true)).join('') : `<div class="empty">Add a session for today above.</div>`}
+      </div>
+    </div>
+
+    <div class="routine-week">
+      ${ROUTINE_DAYS.map(day => {
+        const items = routines.filter(r => r.day === day).sort((a, b) => timeToMins(a.start) - timeToMins(b.start));
+        return `
+          <div class="card routine-day ${day === todayName ? 'today' : ''}">
+            <div class="day-title">
+              <span>${day} ${day === todayName ? '· Today' : ''}</span>
+              <span class="muted small">${items.length} session${items.length === 1 ? '' : 's'}</span>
+            </div>
+            ${items.length ? items.map(r => renderRoutineItem(r, day === todayName)).join('') : `<div class="muted small">No sessions</div>`}
+          </div>`;
+      }).join('')}
+    </div>
+  `;
+
+  const form = root.querySelector('#routine-form');
+  const cancelBtn = root.querySelector('#routine-cancel');
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { editingRoutineId = null; renderRoutine(root); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const day = form.querySelector('#routine-day').value;
+    const subjectId = form.querySelector('#routine-subject').value;
+    const start = form.querySelector('#routine-start').value;
+    const end = form.querySelector('#routine-end').value;
+    const topic = form.querySelector('#routine-topic').value.trim();
+    if (!subjectId) return toast('Select a subject.', 'error');
+    if (!start || !end) return toast('Set start and end times.', 'error');
+    if (timeToMins(end) <= timeToMins(start)) return toast('End time must be after start time.', 'error');
+
+    const d = Store.data();
+    if (editingRoutineId){
+      const r = d.routines.find(x => x.id === editingRoutineId);
+      if (r){ r.day = day; r.subjectId = subjectId; r.start = start; r.end = end; r.topic = topic; }
+      addActivityTo(d, `Updated routine session`, '🗓️');
+      editingRoutineId = null;
+      Store.save(d); toast('Routine updated.', 'success');
+    } else {
+      d.routines.push({ id: uid(), day, subjectId, start, end, topic, completedDates: [], createdAt: Date.now() });
+      addActivityTo(d, `Added routine session: ${subjectMap[subjectId]?.name || 'Subject'} (${day})`, '🗓️');
+      Store.save(d); toast('Session added.', 'success');
+    }
+    renderRoutine(root);
+  });
+
+  root.querySelectorAll('[data-routine-toggle]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.routineToggle;
+    const d = Store.data();
+    const r = d.routines.find(x => x.id === id); if (!r) return;
+    r.completedDates = Array.isArray(r.completedDates) ? r.completedDates : [];
+    const k = dateKey();
+    if (r.completedDates.includes(k)) r.completedDates = r.completedDates.filter(x => x !== k);
+    else { r.completedDates.push(k); addActivityTo(d, `Completed routine session: ${(d.subjects.find(s => s.id === r.subjectId)?.name) || 'Subject'}`, '✅'); }
+    Store.save(d);
+    renderRoutine(root);
+  }));
+
+  root.querySelectorAll('[data-routine-edit]').forEach(btn => btn.addEventListener('click', () => {
+    editingRoutineId = btn.dataset.routineEdit;
+    renderRoutine(root);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  root.querySelectorAll('[data-routine-del]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.routineDel;
+    if (!confirm('Delete this routine session?')) return;
+    const d = Store.data();
+    d.routines = d.routines.filter(x => x.id !== id);
+    Store.save(d); toast('Routine session deleted.', 'info');
+    if (editingRoutineId === id) editingRoutineId = null;
+    renderRoutine(root);
+  }));
+}
+
+/* ================= Notes & Formulas ================= */
+function renderNotes(root){
+  const data = Store.data(); if (!data) return;
+  const notes = data.notes || [];
+  const subjects = data.subjects || [];
+  const subjectMap = Object.fromEntries(subjects.map(s => [s.id, s]));
+  const edit = editingNoteId ? notes.find(n => n.id === editingNoteId) : null;
+
+  let list = notes.slice();
+  if (noteSubjectFilter !== 'all') list = list.filter(n => (n.subjectId || '') === noteSubjectFilter);
+  if (noteSearch.trim()){
+    const q = noteSearch.trim().toLowerCase();
+    list = list.filter(n => ((n.title || '') + ' ' + (n.content || '')).toLowerCase().includes(q));
+  }
+  list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+
+  const subjectOptions = (sel) => `<option value="">General</option>` +
+    subjects.map(s => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">Notes & Formulas</h1><p class="page-sub">Your personal digital notebook and formula collection</p></div></div>
+
+    <div class="card card-pad">
+      <h3 class="section-title">${edit ? 'Edit Note' : 'Create Note / Formula'}</h3>
+      <form id="note-form" class="stack" novalidate>
+        <div class="form-grid">
+          <div class="field"><label>Title</label><input id="note-title" type="text" maxlength="80" value="${edit ? escapeHtml(edit.title) : ''}" placeholder="e.g. Quadratic Formula" required></div>
+          <div class="field"><label>Subject</label><select id="note-subject">${subjectOptions(edit ? (edit.subjectId || '') : '')}</select></div>
+          <div class="field"><label>Type</label>
+            <select id="note-type">
+              <option value="note" ${!edit || edit.type !== 'formula' ? 'selected' : ''}>Note</option>
+              <option value="formula" ${edit?.type === 'formula' ? 'selected' : ''}>Formula</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Content (use **bold** and line breaks)</label>
+          <textarea id="note-content" placeholder="Write your note or formula..." required>${edit ? escapeHtml(edit.content) : ''}</textarea>
+        </div>
+        <div class="row gap-sm wrap">
+          <button type="submit" class="btn btn-primary">${edit ? 'Update Note' : 'Save Note'}</button>
+          ${edit ? `<button type="button" id="note-cancel" class="btn btn-ghost">Cancel</button>` : ''}
+        </div>
+      </form>
+    </div>
+
+    <div class="row between wrap gap" style="margin-top:16px">
+      <input id="note-search" class="search-input" type="text" value="${escapeHtml(noteSearch)}" placeholder="Search notes...">
+      <select id="note-subject-filter" style="max-width:220px">
+        <option value="all" ${noteSubjectFilter === 'all' ? 'selected' : ''}>All subjects</option>
+        <option value="" ${noteSubjectFilter === '' ? 'selected' : ''}>General</option>
+        ${subjects.map(s => `<option value="${s.id}" ${noteSubjectFilter === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="note-grid" style="margin-top:14px">
+      ${list.length ? list.map(n => {
+        const subj = n.subjectId ? subjectMap[n.subjectId] : null;
+        const sColor = subj ? subj.color : '#64748B';
+        const sName = subj ? subj.name : (n.subjectId ? 'Deleted subject' : 'General');
+        return `
+          <div class="card note-card ${n.pinned ? 'pinned' : ''}">
+            <div class="row between gap-sm">
+              <div class="fw" style="min-width:0;word-break:break-word">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</div>
+              <div class="row gap-sm">
+                <button class="btn btn-ghost btn-sm" data-pin="${n.id}" title="Pin"><i class="fa-solid fa-thumbtack"></i></button>
+                <button class="btn btn-ghost btn-sm" data-edit="${n.id}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-danger btn-sm" data-del="${n.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="row gap-sm wrap">
+              <span class="badge" style="color:${sColor};border-color:${sColor}55">${escapeHtml(sName)}</span>
+              <span class="badge">${n.type === 'formula' ? 'ƒ Formula' : 'Note'}</span>
+            </div>
+            <div class="note-content ${n.type === 'formula' ? 'formula-content' : ''}">${formatNoteContent(n.content || '')}</div>
+            <div class="muted small">${formatDate(n.updatedAt || n.createdAt)}</div>
+          </div>`;
+      }).join('') : `<div class="empty" style="grid-column:1/-1">No notes found. Create one above.</div>`}
+    </div>
+  `;
+
+  const form = root.querySelector('#note-form');
+  const cancelBtn = root.querySelector('#note-cancel');
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { editingNoteId = null; renderNotes(root); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = form.querySelector('#note-title').value.trim();
+    const subjectId = form.querySelector('#note-subject').value || null;
+    const type = form.querySelector('#note-type').value;
+    const content = form.querySelector('#note-content').value.trim();
+    if (!title || !content) return toast('Title and content are required.', 'error');
+    const d = Store.data();
+    if (editingNoteId){
+      const n = d.notes.find(x => x.id === editingNoteId);
+      if (n){ n.title = title; n.subjectId = subjectId; n.type = type; n.content = content; n.updatedAt = Date.now(); }
+      addActivityTo(d, `Updated note: ${title}`, '📝');
+      editingNoteId = null;
+      Store.save(d); toast('Note updated.', 'success');
+    } else {
+      d.notes.unshift({ id: uid(), title, subjectId, type, content, pinned: false, createdAt: Date.now(), updatedAt: Date.now() });
+      addActivityTo(d, `Added ${type === 'formula' ? 'formula' : 'note'}: ${title}`, '📝');
+      Store.save(d); toast('Note saved.', 'success');
+    }
+    renderNotes(root);
+  });
+
+  const searchInput = root.querySelector('#note-search');
+  searchInput.addEventListener('input', () => {
+    noteSearch = searchInput.value;
+    renderNotes(root);
+    const el = document.getElementById('note-search');
+    if (el){ el.focus(); const v = el.value; el.setSelectionRange(v.length, v.length); }
+  });
+  const sf = root.querySelector('#note-subject-filter');
+  sf.addEventListener('change', () => { noteSubjectFilter = sf.value; renderNotes(root); });
+
+  root.querySelectorAll('[data-pin]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.pin;
+    const d = Store.data();
+    const n = d.notes.find(x => x.id === id); if (!n) return;
+    n.pinned = !n.pinned;
+    Store.save(d);
+    renderNotes(root);
+  }));
+  root.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
+    editingNoteId = btn.dataset.edit;
+    renderNotes(root);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  root.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.del;
+    if (!confirm('Delete this note?')) return;
+    const d = Store.data();
+    d.notes = d.notes.filter(x => x.id !== id);
+    Store.save(d); toast('Note deleted.', 'info');
+    if (editingNoteId === id) editingNoteId = null;
+    renderNotes(root);
+  }));
+}
+
+/* ================= MCQ Practice ================= */
+function mcqTopicsFor(subjectId){
+  const bank = MCQ_BANK[subjectId] || {};
+  const custom = Store.data()?.mcq.customQuestions || [];
+  const topics = new Set(Object.keys(bank));
+  custom.filter(c => c.subjectId === subjectId).forEach(c => topics.add(c.topic));
+  return [...topics];
+}
+function renderMCQ(root){
+  const data = Store.data(); if (!data) return;
+  const subjects = data.subjects || [];
+  if (!subjects.length){
+    root.innerHTML = `
+      <div class="page-head"><div><h1 class="page-title">MCQ Practice</h1><p class="page-sub">Test your knowledge with instant feedback</p></div></div>
+      <div class="card card-pad empty">Add a subject first. <a href="#/subjects" class="link">Go to My Subjects</a></div>`;
+    return;
+  }
+  if (!mcq.subjectId || !subjects.some(s => s.id === mcq.subjectId)) mcq.subjectId = subjects[0].id;
+  if (mcq.view === 'quiz') return renderMCQQuiz(root);
+  if (mcq.view === 'result') return renderMCQResult(root);
+  return renderMCQSetup(root);
+}
+function renderMCQSetup(root){
+  const data = Store.data(); if (!data) return;
+  const subjects = data.subjects || [];
+  const custom = data.mcq.customQuestions || [];
+  const topics = mcqTopicsFor(mcq.subjectId);
+  if (mcq.topic !== 'all' && !topics.includes(mcq.topic)) mcq.topic = 'all';
+  const history = data.mcq.history || [];
+  const subjectMap = Object.fromEntries(subjects.map(s => [s.id, s]));
+  const editC = mcq.editingCustomId ? custom.find(c => c.id === mcq.editingCustomId) : null;
+
+  root.innerHTML = `
+    <div class="page-head">
+      <div><h1 class="page-title">MCQ Practice</h1><p class="page-sub">Select a subject and topic, then test yourself with instant feedback</p></div>
+      <div class="head-actions">
+        <button class="btn btn-ghost btn-sm" id="mcq-custom-toggle"><i class="fa-solid fa-plus"></i> ${mcq.customOpen ? 'Close' : 'Add Custom Question'}</button>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <h3 class="section-title">Start Practice</h3>
+      <div class="form-grid">
+        <div class="field"><label>Subject</label>
+          <select id="mcq-subject">${subjects.map(s => `<option value="${s.id}" ${s.id === mcq.subjectId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Topic</label>
+          <select id="mcq-topic">
+            <option value="all" ${mcq.topic === 'all' ? 'selected' : ''}>All topics</option>
+            ${topics.map(t => `<option value="${escapeHtml(t)}" ${t === mcq.topic ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>&nbsp;</label><button class="btn btn-primary" id="mcq-start"><i class="fa-solid fa-play"></i> Start Quiz</button></div>
+      </div>
+      <p class="muted small" style="margin:10px 0 0">Questions: built-in bank + your custom questions · Max 12 per quiz</p>
+    </div>
+
+    ${mcq.customOpen ? `
+      <div class="card card-pad" style="margin-top:16px">
+        <h3 class="section-title">${editC ? 'Edit Custom Question' : 'Create Custom Question'}</h3>
+        <form id="mcq-custom-form" class="stack" novalidate>
+          <div class="form-grid">
+            <div class="field"><label>Subject</label><select id="cq-subject">${subjects.map(s => `<option value="${s.id}" ${s.id === (editC ? editC.subjectId : mcq.subjectId) ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select></div>
+            <div class="field"><label>Topic</label><input id="cq-topic" type="text" value="${editC ? escapeHtml(editC.topic) : ''}" placeholder="e.g. Mechanics"></div>
+          </div>
+          <div class="field"><label>Question</label><input id="cq-question" type="text" value="${editC ? escapeHtml(editC.question) : ''}" placeholder="Write your question"></div>
+          <div class="form-grid">
+            <div class="field"><label>Option A</label><input id="cq-a" type="text" value="${editC ? escapeHtml(editC.options[0]) : ''}"></div>
+            <div class="field"><label>Option B</label><input id="cq-b" type="text" value="${editC ? escapeHtml(editC.options[1]) : ''}"></div>
+            <div class="field"><label>Option C</label><input id="cq-c" type="text" value="${editC ? escapeHtml(editC.options[2]) : ''}"></div>
+            <div class="field"><label>Option D</label><input id="cq-d" type="text" value="${editC ? escapeHtml(editC.options[3]) : ''}"></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Correct answer</label>
+              <select id="cq-ans">
+                <option value="0" ${editC && editC.answerIndex === 0 ? 'selected' : ''}>A</option>
+                <option value="1" ${!editC || editC.answerIndex === 1 ? 'selected' : ''}>B</option>
+                <option value="2" ${editC && editC.answerIndex === 2 ? 'selected' : ''}>C</option>
+                <option value="3" ${editC && editC.answerIndex === 3 ? 'selected' : ''}>D</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:span 2"><label>Explanation (optional)</label><input id="cq-exp" type="text" value="${editC ? escapeHtml(editC.explanation || '') : ''}"></div>
+          </div>
+          <div class="row gap-sm wrap">
+            <button type="submit" class="btn btn-primary">${editC ? 'Update Question' : 'Save Question'}</button>
+            ${editC ? `<button type="button" class="btn btn-ghost" id="cq-cancel">Cancel</button>` : ''}
+          </div>
+        </form>
+
+        <div style="margin-top:16px">
+          <h3 class="section-title">Your Custom Questions (${custom.length})</h3>
+          ${custom.length ? custom.slice().reverse().map(c => `
+            <div class="history-item">
+              <div style="min-width:0">
+                <div class="fw">${escapeHtml(c.question)}</div>
+                <div class="muted small">${escapeHtml(subjectMap[c.subjectId]?.name || 'Subject')} · ${escapeHtml(c.topic)}</div>
+              </div>
+              <div class="row gap-sm">
+                <button class="btn btn-ghost btn-sm" data-cq-edit="${c.id}"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-danger btn-sm" data-cq-del="${c.id}"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>`).join('') : `<div class="empty">No custom questions yet.</div>`}
+        </div>
+      </div>` : ''}
+
+    <div class="card card-pad" style="margin-top:16px">
+      <h3 class="section-title">Practice History</h3>
+      ${history.length ? history.slice(0, 10).map(h => `
+        <div class="history-item">
+          <div>
+            <div class="fw">${escapeHtml(h.subjectName)} · ${escapeHtml(h.topic === 'all' ? 'All topics' : h.topic)}</div>
+            <div class="muted small">${formatDateTime(h.date)}</div>
+          </div>
+          <span class="badge ${h.correct / h.total >= 0.7 ? 'badge-low' : 'badge-danger'}">${h.correct}/${h.total}</span>
+        </div>`).join('') : `<div class="empty">No practice history yet.</div>`}
+    </div>
+  `;
+
+  const subjectSel = root.querySelector('#mcq-subject');
+  const topicSel = root.querySelector('#mcq-topic');
+  subjectSel.addEventListener('change', () => { mcq.subjectId = subjectSel.value; mcq.topic = 'all'; renderMCQSetup(root); });
+  topicSel.addEventListener('change', () => { mcq.topic = topicSel.value; });
+
+  root.querySelector('#mcq-start').addEventListener('click', () => {
+    const questions = buildMcqQuestions(mcq.subjectId, mcq.topic);
+    if (!questions.length) return toast('No questions available for this selection. Create a custom question.', 'error');
+    mcq.questions = questions;
+    mcq.index = 0; mcq.score = 0; mcq.answered = false; mcq.selected = null; mcq.results = [];
+    mcq.view = 'quiz';
+    renderMCQ(root);
+  });
+
+  root.querySelector('#mcq-custom-toggle').addEventListener('click', () => {
+    mcq.customOpen = !mcq.customOpen;
+    if (!mcq.customOpen) mcq.editingCustomId = null;
+    renderMCQSetup(root);
+  });
+
+  const customForm = root.querySelector('#mcq-custom-form');
+  if (customForm){
+    customForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subjectId = customForm.querySelector('#cq-subject').value;
+      const topic = customForm.querySelector('#cq-topic').value.trim();
+      const question = customForm.querySelector('#cq-question').value.trim();
+      const opts = ['#cq-a','#cq-b','#cq-c','#cq-d'].map(s => customForm.querySelector(s).value.trim());
+      const answerIndex = Number(customForm.querySelector('#cq-ans').value);
+      const explanation = customForm.querySelector('#cq-exp').value.trim();
+      if (!topic || !question || opts.some(o => !o)) return toast('Please fill topic, question and all 4 options.', 'error');
+      const d = Store.data();
+      if (mcq.editingCustomId){
+        const c = d.mcq.customQuestions.find(x => x.id === mcq.editingCustomId);
+        if (c){ c.subjectId = subjectId; c.topic = topic; c.question = question; c.options = opts; c.answerIndex = answerIndex; c.explanation = explanation; }
+        mcq.editingCustomId = null;
+        toast('Custom question updated.', 'success');
+      } else {
+        d.mcq.customQuestions.push({ id: uid(), subjectId, topic, question, options: opts, answerIndex, explanation, createdAt: Date.now() });
+        addActivityTo(d, `Created custom MCQ: ${question.slice(0, 40)}`, '🧠');
+        toast('Custom question saved.', 'success');
+      }
+      Store.save(d);
+      renderMCQSetup(root);
+    });
+    const cqCancel = root.querySelector('#cq-cancel');
+    if (cqCancel) cqCancel.addEventListener('click', () => { mcq.editingCustomId = null; renderMCQSetup(root); });
+  }
+
+  root.querySelectorAll('[data-cq-edit]').forEach(btn => btn.addEventListener('click', () => {
+    mcq.editingCustomId = btn.dataset.cqEdit;
+    mcq.customOpen = true;
+    renderMCQSetup(root);
+  }));
+  root.querySelectorAll('[data-cq-del]').forEach(btn => btn.addEventListener('click', () => {
+    if (!confirm('Delete this custom question?')) return;
+    const d = Store.data();
+    d.mcq.customQuestions = d.mcq.customQuestions.filter(c => c.id !== btn.dataset.cqDel);
+    Store.save(d);
+    toast('Custom question deleted.', 'info');
+    renderMCQSetup(root);
+  }));
+}
+function buildMcqQuestions(subjectId, topicFilter){
+  const bank = MCQ_BANK[subjectId] || {};
+  const qs = [];
+  Object.entries(bank).forEach(([topic, arr]) => {
+    if (topicFilter === 'all' || topicFilter === topic) arr.forEach(q => qs.push({ ...q, topic, subjectId }));
+  });
+  const custom = Store.data()?.mcq.customQuestions || [];
+  custom.filter(c => c.subjectId === subjectId && (topicFilter === 'all' || c.topic === topicFilter))
+    .forEach(c => qs.push({ q: c.question, options: c.options, ans: c.answerIndex, exp: c.explanation || '', topic: c.topic, subjectId }));
+  for (let i = qs.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [qs[i], qs[j]] = [qs[j], qs[i]]; }
+  return qs.slice(0, 12);
+}
+function renderMCQQuiz(root){
+  const q = mcq.questions[mcq.index];
+  const total = mcq.questions.length;
+  const subject = Store.data().subjects.find(s => s.id === q.subjectId);
+  root.innerHTML = `
+    <div class="page-head">
+      <div><h1 class="page-title">MCQ Practice</h1><p class="page-sub">${escapeHtml(subject?.name || 'Quiz')} · ${escapeHtml(q.topic || '')}</p></div>
+      <button class="btn btn-ghost btn-sm" id="mcq-quit">Quit</button>
+    </div>
+    <div class="card card-pad">
+      <div class="row between small muted" style="margin-bottom:12px">
+        <span>Question ${mcq.index + 1} of ${total}</span><span>Score: ${mcq.score}</span>
+      </div>
+      <div class="progress" style="margin-bottom:16px"><div class="progress-bar" style="width:${Math.round((mcq.index / total) * 100)}%"></div></div>
+      <h3 class="mcq-question">${escapeHtml(q.q)}</h3>
+      <div class="mcq-options">
+        ${q.options.map((opt, i) => `<button class="mcq-option" data-opt="${i}">${String.fromCharCode(65 + i)}. ${escapeHtml(opt)}</button>`).join('')}
+      </div>
+      <div class="mcq-feedback hidden" id="mcq-feedback"></div>
+      <div class="row between" style="margin-top:16px">
+        <span></span>
+        <button class="btn btn-primary hidden" id="mcq-next">${mcq.index === total - 1 ? 'See Results' : 'Next Question'}</button>
+      </div>
+    </div>
+  `;
+
+  root.querySelector('#mcq-quit').addEventListener('click', () => {
+    if (!confirm('Quit this quiz? Progress will not be saved.')) return;
+    mcq.view = 'setup'; renderMCQ(root);
+  });
+
+  root.querySelectorAll('.mcq-option').forEach(btn => btn.addEventListener('click', () => {
+    if (mcq.answered) return;
+    mcq.answered = true;
+    const idx = Number(btn.dataset.opt);
+    mcq.selected = idx;
+    const correct = idx === q.ans;
+    if (correct) mcq.score++;
+    mcq.results.push({ q: q.q, options: q.options, ans: q.ans, selected: idx, correct, exp: q.exp || '', topic: q.topic });
+
+    root.querySelectorAll('.mcq-option').forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.ans) b.classList.add('correct');
+      if (i === idx && !correct) b.classList.add('wrong');
+    });
+    const fb = root.querySelector('#mcq-feedback');
+    fb.className = 'mcq-feedback ' + (correct ? 'ok' : 'bad');
+    fb.innerHTML = (correct ? '✅ Correct! ' : '❌ Wrong. ') + escapeHtml(q.exp || `Correct answer: ${q.options[q.ans]}`);
+    fb.classList.remove('hidden');
+    root.querySelector('#mcq-next').classList.remove('hidden');
+  }));
+
+  root.querySelector('#mcq-next').addEventListener('click', () => {
+    if (!mcq.answered) return;
+    if (mcq.index < total - 1){
+      mcq.index++;
+      mcq.answered = false; mcq.selected = null;
+      renderMCQ(root);
+    } else {
+      const data = Store.data();
+      const subj = data.subjects.find(s => s.id === q.subjectId);
+      data.mcq.history.unshift({
+        id: uid(), subjectId: q.subjectId,
+        subjectName: subj ? subj.name : 'General',
+        topic: mcq.topic, total: mcq.questions.length, correct: mcq.score,
+        date: Date.now()
+      });
+      data.mcq.history = data.mcq.history.slice(0, 30);
+      addActivityTo(data, `Completed MCQ quiz: ${mcq.score}/${mcq.questions.length}`, '🧠');
+      Store.save(data);
+      mcq.view = 'result';
+      renderMCQ(root);
+    }
+  });
+}
+function renderMCQResult(root){
+  const total = mcq.questions.length;
+  const pct = total ? Math.round((mcq.score / total) * 100) : 0;
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">Quiz Result</h1><p class="page-sub">${pct >= 70 ? 'Great job! Keep practicing.' : 'Review the explanations and try again.'}</p></div></div>
+    <div class="card card-pad center">
+      <div class="result-score grad-text">${mcq.score}<span style="font-size:18px;color:var(--muted)"> / ${total}</span></div>
+      <p class="muted">${pct}% correct</p>
+      <div class="row gap-sm wrap" style="justify-content:center;margin-top:14px">
+        <button class="btn btn-primary" id="mcq-again"><i class="fa-solid fa-rotate-right"></i> Practice Again</button>
+        <button class="btn btn-ghost" id="mcq-retry"><i class="fa-solid fa-repeat"></i> Retry This Quiz</button>
+      </div>
+      <div class="result-list" style="text-align:left">
+        ${mcq.results.map((r, i) => `
+          <div class="result-item">
+            <div class="fw">${i + 1}. ${escapeHtml(r.q)}</div>
+            <div class="small" style="margin-top:6px;color:${r.correct ? '#22C55E' : '#F43F5E'}">${r.correct ? '✅ Correct' : '❌ Your answer: ' + escapeHtml(r.options[r.selected])}</div>
+            ${!r.correct ? `<div class="small muted">Correct answer: ${escapeHtml(r.options[r.ans])}</div>` : ''}
+            ${r.exp ? `<div class="small muted" style="margin-top:4px">${escapeHtml(r.exp)}</div>` : ''}
+          </div>`).join('')}
+      </div>
+    </div>
+  `;
+  root.querySelector('#mcq-again').addEventListener('click', () => { mcq.view = 'setup'; renderMCQ(root); });
+  root.querySelector('#mcq-retry').addEventListener('click', () => {
+    mcq.index = 0; mcq.score = 0; mcq.answered = false; mcq.selected = null; mcq.results = [];
+    mcq.view = 'quiz';
+    renderMCQ(root);
+  });
+}
+
+/* ================= Analytics ================= */
+function renderAnalytics(root){
+  const data = Store.data(); if (!data) return;
+  const sessions = data.sessions || [];
+  const tasks = data.tasks || [];
+  const now = Date.now();
+  const todayStart = startOfDay(now);
+  const weekStart = todayStart - 6 * 86400000;
+  const monthStart = todayStart - 29 * 86400000;
+  const sum = arr => arr.reduce((a, s) => a + (s.minutes || 0), 0);
+  const todayMins = sum(sessions.filter(s => s.completedAt >= todayStart));
+  const weekMins = sum(sessions.filter(s => s.completedAt >= weekStart));
+  const monthMins = sum(sessions.filter(s => s.completedAt >= monthStart));
+  const totalMins = sum(sessions);
+  const streak = computeStreak(sessions);
+  const doneTasks = tasks.filter(t => t.done).length;
+  const todayK = dateKey();
+  const doneToday = tasks.filter(t => t.done && t.completedAt && dateKey(t.completedAt) === todayK).length;
+
+  const days = [];
+  for (let i = 6; i >= 0; i--){
+    const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - i);
+    days.push({ key: dateKey(d), label: d.toLocaleDateString('en-US', { weekday:'short' }), mins: 0 });
+  }
+  const map = Object.fromEntries(days.map(d => [d.key, d]));
+  sessions.forEach(s => { const k = dateKey(s.completedAt); if (map[k]) map[k].mins += (s.minutes || 0); });
+
+  const subjects = data.subjects || [];
+  const knownIds = new Set(subjects.map(s => s.id));
+  let subjStats = subjects.map(s => ({
+    name: s.name, color: s.color,
+    mins: sum(sessions.filter(x => x.subjectId === s.id))
+  })).filter(x => x.mins > 0).sort((a, b) => b.mins - a.mins);
+  const otherMins = sum(sessions.filter(x => !knownIds.has(x.subjectId)));
+  if (otherMins > 0) subjStats.push({ name: 'Other', color: '#64748B', mins: otherMins });
+
+  const heat = [];
+  for (let i = 29; i >= 0; i--){
+    const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - i);
+    const k = dateKey(d);
+    heat.push({ k, m: sum(sessions.filter(s => dateKey(s.completedAt) === k)) });
+  }
+  const heatClass = m => m === 0 ? '' : m < 30 ? 'l1' : m < 60 ? 'l2' : m < 120 ? 'l3' : 'l4';
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">Progress & Analytics</h1><p class="page-sub">Real-time insights from your study data</p></div></div>
+
+    <div class="stats-grid">
+      <div class="card stat-card"><div class="stat-label">Today's Study</div><div class="stat-value">${formatMinutes(todayMins)}</div><div class="stat-sub">${sessions.filter(s => s.completedAt >= todayStart).length} sessions</div></div>
+      <div class="card stat-card"><div class="stat-label">Weekly Study</div><div class="stat-value">${formatMinutes(weekMins)}</div><div class="stat-sub">Last 7 days</div></div>
+      <div class="card stat-card"><div class="stat-label">Monthly Study</div><div class="stat-value">${formatMinutes(monthMins)}</div><div class="stat-sub">Last 30 days</div></div>
+      <div class="card stat-card"><div class="stat-label">Total XP</div><div class="stat-value">${totalMins}</div><div class="stat-sub">Level ${levelInfo(totalMins).level}</div></div>
+      <div class="card stat-card"><div class="stat-label">Study Streak</div><div class="stat-value">${streak} day${streak === 1 ? '' : 's'}</div><div class="stat-sub">Keep going!</div></div>
+      <div class="card stat-card"><div class="stat-label">Tasks Completed</div><div class="stat-value">${doneTasks}</div><div class="stat-sub">${doneToday} completed today</div></div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="card card-pad">
+        <h3 class="section-title">Last 7 Days Study Activity</h3>
+        <div class="chart-box"><canvas id="analytics-bar"></canvas></div>
+      </div>
+
+      <div class="card card-pad">
+        <h3 class="section-title">Subject-wise Study Time</h3>
+        <div class="donut-wrap">
+          <canvas class="donut-canvas" id="analytics-donut"></canvas>
+          <div class="legend-list">
+            ${subjStats.length ? subjStats.slice(0, 7).map(x => `
+              <div class="legend-item">
+                <span><span class="legend-dot" style="background:${x.color}"></span>${escapeHtml(x.name)}</span>
+                <b>${formatMinutes(x.mins)}</b>
+              </div>`).join('') : `<div class="muted small">Complete a study session to see subject stats.</div>`}
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h3 class="section-title">Subject Mastery Breakdown</h3>
+        ${subjStats.length ? subjStats.map(x => {
+          const pct = totalMins ? Math.round((x.mins / totalMins) * 100) : 0;
+          return `
+            <div class="subject-bar-row">
+              <div class="subject-bar-head"><span>${escapeHtml(x.name)}</span><span>${formatMinutes(x.mins)} · ${pct}%</span></div>
+              <div class="progress"><div class="progress-bar" style="width:${pct}%;background:${x.color}"></div></div>
+            </div>`;
+        }).join('') : `<div class="empty">No study sessions recorded yet.</div>`}
+      </div>
+
+      <div class="card card-pad">
+        <h3 class="section-title">30-Day Study Heatmap</h3>
+        <div class="heatmap">
+          ${heat.map(h => `<div class="heat-cell ${heatClass(h.m)}" title="${h.k}: ${formatMinutes(h.m)}"></div>`).join('')}
+        </div>
+        <div class="heat-legend">
+          Less <span class="box b0"></span><span class="box b1"></span><span class="box b2"></span><span class="box b3"></span><span class="box b4"></span> More
+        </div>
+      </div>
+    </div>
+  `;
+
+  requestAnimationFrame(() => {
+    drawBarChart(root.querySelector('#analytics-bar'), days.map(d => d.label), days.map(d => d.mins));
+    drawDonut(root.querySelector('#analytics-donut'),
+      subjStats.slice(0, 7).map(x => ({ value: x.mins, color: x.color, label: x.name })),
+      `${(totalMins / 60).toFixed(1)}h`, 'Total Study');
+  });
+}
+
+/* ================= Achievements ================= */
+function renderAchievements(root){
+  const data = Store.data(); if (!data) return;
+  const totalMins = (data.sessions || []).reduce((a, s) => a + (s.minutes || 0), 0);
+  const lvl = levelInfo(totalMins);
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">Achievements</h1><p class="page-sub">Earn 1 XP per completed study minute and level up</p></div></div>
+
+    <div class="card card-pad level-card">
+      <div class="row between wrap gap">
+        <div>
+          <div class="muted small">Current Level</div>
+          <div class="level-number">${lvl.level}</div>
+          <div class="muted small" style="margin-top:6px">Total XP: <b>${totalMins}</b> · ${formatMinutes(totalMins)} studied</div>
+        </div>
+        <div style="min-width:240px;flex:1;max-width:420px">
+          <div class="row between small muted" style="margin-bottom:6px">
+            <span>Level ${lvl.level}</span>
+            <span>${lvl.xpInto}/${lvl.xpNeed} XP to Level ${lvl.level + 1}</span>
+          </div>
+          <div class="progress"><div class="progress-bar" style="width:${lvl.pct}%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ach-grid">
+      ${ACHIEVEMENTS.map(a => {
+        const unlockedAt = data.achievements[a.id];
+        const unlocked = !!unlockedAt || totalMins >= a.minutes;
+        const prog = Math.min(100, Math.round((totalMins / a.minutes) * 100));
+        return `
+          <div class="card ach-card ${unlocked ? '' : 'ach-locked'}">
+            <div class="row between">
+              <div class="ach-icon">${a.icon}</div>
+              <span class="badge ${unlocked ? 'badge-low' : 'badge-danger'}">${unlocked ? 'Unlocked' : 'Locked'}</span>
+            </div>
+            <h3>${escapeHtml(a.title)}</h3>
+            <p class="muted">${escapeHtml(a.desc)} (${formatMinutes(a.minutes)})</p>
+            <div class="progress" style="margin-top:4px"><div class="progress-bar" style="width:${prog}%"></div></div>
+            <div class="small muted">${unlocked ? (unlockedAt ? 'Unlocked ' + formatDate(unlockedAt) : 'Unlocked') : `${Math.min(totalMins, a.minutes)} / ${a.minutes} min`}</div>
+          </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+/* ================= Exam Countdown ================= */
+function updateExamCountdowns(){
+  $$('[data-exam-time]').forEach(el => {
+    const t = Number(el.dataset.examTime);
+    const diff = t - Date.now();
+    if (diff <= 0){ el.innerHTML = 'Exam time!'; return; }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.innerHTML = `${d}<span>d</span> ${h}<span>h</span> ${m}<span>m</span> ${s}<span>s</span>`;
+  });
+}
+function renderExams(root){
+  const data = Store.data(); if (!data) return;
+  const exams = data.exams || [];
+  const edit = editingExamId ? exams.find(e => e.id === editingExamId) : null;
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">Exam Countdown</h1><p class="page-sub">Live countdown to your upcoming exams</p></div></div>
+
+    <div class="card card-pad">
+      <h3 class="section-title">${edit ? 'Edit Exam' : 'Add Exam'}</h3>
+      <form id="exam-form" class="form-grid" novalidate>
+        <div class="field"><label>Exam name</label><input id="exam-name" type="text" maxlength="60" value="${edit ? escapeHtml(edit.name) : ''}" placeholder="e.g. Physics Final" required></div>
+        <div class="field"><label>Exam date & time</label><input id="exam-date" type="datetime-local" value="${edit ? toLocalInput(edit.date) : ''}" required></div>
+        <div class="field"><label>&nbsp;</label>
+          <div class="row gap-sm">
+            <button type="submit" class="btn btn-primary">${edit ? 'Update Exam' : 'Add Exam'}</button>
+            ${edit ? `<button type="button" class="btn btn-ghost" id="exam-cancel">Cancel</button>` : ''}
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="exam-grid">
+      ${exams.length ? exams.slice().sort((a, b) => a.date - b.date).map(e => `
+        <div class="card exam-card">
+          <div class="row between gap-sm">
+            <div class="fw" style="min-width:0;word-break:break-word">${escapeHtml(e.name)}</div>
+            <div class="row gap-sm">
+              <button class="btn btn-ghost btn-sm" data-exam-edit="${e.id}"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-danger btn-sm" data-exam-del="${e.id}"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+          <div class="muted small" style="margin-top:6px">${formatDateTime(e.date)}</div>
+          <div class="countdown-big" data-exam-time="${e.date}">…</div>
+          <div class="muted small">remaining</div>
+        </div>`).join('') : `<div class="empty" style="grid-column:1/-1">No exams yet. Add your first exam above.</div>`}
+    </div>
+  `;
+
+  const form = root.querySelector('#exam-form');
+  const cancelBtn = root.querySelector('#exam-cancel');
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { editingExamId = null; renderExams(root); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.querySelector('#exam-name').value.trim();
+    const dateVal = form.querySelector('#exam-date').value;
+    if (!name || !dateVal) return toast('Enter exam name and date.', 'error');
+    const date = new Date(dateVal).getTime();
+    if (!Number.isFinite(date)) return toast('Invalid exam date.', 'error');
+    const d = Store.data();
+    if (editingExamId){
+      const ex = d.exams.find(x => x.id === editingExamId);
+      if (ex){ ex.name = name; ex.date = date; }
+      editingExamId = null;
+      Store.save(d); toast('Exam updated.', 'success');
+    } else {
+      d.exams.push({ id: uid(), name, date, createdAt: Date.now() });
+      addActivityTo(d, `Added exam countdown: ${name}`, '⏳');
+      Store.save(d); toast('Exam added.', 'success');
+    }
+    renderExams(root);
+  });
+
+  root.querySelectorAll('[data-exam-edit]').forEach(btn => btn.addEventListener('click', () => { editingExamId = btn.dataset.examEdit; renderExams(root); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  root.querySelectorAll('[data-exam-del]').forEach(btn => btn.addEventListener('click', () => {
+    if (!confirm('Delete this exam?')) return;
+    const d = Store.data();
+    d.exams = d.exams.filter(x => x.id !== btn.dataset.examDel);
+    Store.save(d); toast('Exam deleted.', 'info');
+    if (editingExamId === btn.dataset.examDel) editingExamId = null;
+    renderExams(root);
+  }));
+  updateExamCountdowns();
+}
+
+/* ================= Settings ================= */
+function renderSettings(root){
+  const data = Store.data(); const u = Store.user;
+  if (!data || !u) return;
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">Settings</h1><p class="page-sub">Manage your profile, appearance and account</p></div></div>
+
+    <div class="settings-grid">
+      <div class="card setting-card">
+        <h3><i class="fa-solid fa-user"></i> Profile</h3>
+        <div class="field"><label>Display name</label><input id="set-name" type="text" maxlength="40" value="${escapeHtml(u.name)}"></div>
+        <div class="field" style="margin-top:10px"><label>Email</label><input type="email" value="${escapeHtml(u.email)}" disabled></div>
+        <button class="btn btn-primary" id="set-name-save" style="margin-top:12px">Save Profile</button>
+      </div>
+
+      <div class="card setting-card">
+        <h3><i class="fa-solid fa-palette"></i> Appearance</h3>
+        <div class="field"><label>Theme</label>
+          <select id="set-theme">
+            <option value="dark" ${data.profile.theme === 'dark' ? 'selected' : ''}>Dark (Premium)</option>
+            <option value="light" ${data.profile.theme === 'light' ? 'selected' : ''}>Light</option>
+          </select>
+        </div>
+        <div class="field" style="margin-top:10px"><label>Neon accent</label>
+          <div class="row gap-sm wrap" id="set-accents">
+            ${Object.entries(ACCENTS).map(([k, a]) => `
+              <button type="button" class="accent-swatch ${data.profile.accent === k ? 'active' : ''}" data-accent="${k}" style="background:linear-gradient(135deg,${a.a},${a.b})" title="${a.name}"></button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="card setting-card">
+        <h3><i class="fa-solid fa-bullseye"></i> Study Goal</h3>
+        <div class="field"><label>Daily study goal (minutes)</label><input id="set-goal" type="number" min="10" max="1440" step="5" value="${data.profile.dailyGoal}"></div>
+        <button class="btn btn-primary" id="set-goal-save" style="margin-top:12px">Save Goal</button>
+      </div>
+
+      <div class="card setting-card">
+        <h3><i class="fa-solid fa-bell"></i> Notifications</h3>
+        <label class="check"><input type="checkbox" id="set-notif" ${data.profile.notifications ? 'checked' : ''}> Browser notifications for completed sessions & achievements</label>
+        <p class="muted small" style="margin-top:10px">Notifications appear when this page is open and permission is granted.</p>
+      </div>
+
+      <div class="card setting-card">
+        <h3><i class="fa-solid fa-key"></i> Change Password</h3>
+        <div class="field"><label>Current password</label><input id="pw-current" type="password"></div>
+        <div class="field" style="margin-top:10px"><label>New password</label><input id="pw-new" type="password" placeholder="Min 6 characters"></div>
+        <div class="field" style="margin-top:10px"><label>Confirm new password</label><input id="pw-confirm" type="password"></div>
+        <button class="btn btn-primary" id="pw-save" style="margin-top:12px">Update Password</button>
+      </div>
+
+      <div class="card setting-card">
+        <h3><i class="fa-solid fa-shield-halved"></i> Security Question</h3>
+        <p class="muted small" style="margin:0 0 10px">Current: <b>${escapeHtml(u.securityQuestion || '')}</b></p>
+        <div class="field"><label>Current password</label><input id="sec-current" type="password"></div>
+        <div class="field" style="margin-top:10px"><label>New security question</label>
+          <select id="sec-question">${SECURITY_QUESTIONS.map(q => `<option value="${escapeHtml(q)}">${escapeHtml(q)}</option>`).join('')}</select>
+        </div>
+        <div class="field" style="margin-top:10px"><label>New answer</label><input id="sec-answer" type="text"></div>
+        <button class="btn btn-primary" id="sec-save" style="margin-top:12px">Update Security</button>
+      </div>
+    </div>
+
+    <div class="card setting-card" style="margin-top:16px">
+      <h3><i class="fa-solid fa-triangle-exclamation"></i> Data & Account</h3>
+      <p class="muted small" style="margin:0 0 12px">All study data is stored privately in this browser for your account.</p>
+      <div class="row gap-sm wrap">
+        <button class="btn btn-danger" id="reset-data"><i class="fa-solid fa-rotate-left"></i> Reset All Study Data</button>
+        <button class="btn btn-ghost" id="settings-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+  `;
+
+  root.querySelector('#set-name-save').addEventListener('click', () => {
+    try {
+      const updated = Auth.updateName(Store.user.uid, root.querySelector('#set-name').value);
+      Store.setUser(updated);
+      updateUserUI();
+      toast('Profile updated.', 'success');
+    } catch (err){ toast(err.message, 'error'); }
+  });
+
+  const themeSel = root.querySelector('#set-theme');
+  themeSel.addEventListener('change', () => {
+    const d = Store.data();
+    d.profile.theme = themeSel.value;
+    Store.save(d);
+    applyTheme(d.profile.theme, d.profile.accent);
+    toast('Theme updated.', 'success');
+  });
+
+  root.querySelectorAll('.accent-swatch').forEach(btn => btn.addEventListener('click', () => {
+    const d = Store.data();
+    d.profile.accent = btn.dataset.accent;
+    Store.save(d);
+    applyTheme(d.profile.theme, d.profile.accent);
+    root.querySelectorAll('.accent-swatch').forEach(b => b.classList.toggle('active', b === btn));
+    toast('Accent updated.', 'success');
+  }));
+
+  root.querySelector('#set-goal-save').addEventListener('click', () => {
+    const val = parseInt(root.querySelector('#set-goal').value, 10);
+    if (!Number.isFinite(val) || val < 10 || val > 1440) return toast('Goal must be between 10 and 1440 minutes.', 'error');
+    const d = Store.data();
+    d.profile.dailyGoal = val;
+    Store.save(d);
+    toast('Daily goal saved.', 'success');
+  });
+
+  const notif = root.querySelector('#set-notif');
+  notif.addEventListener('change', async () => {
+    const d = Store.data();
+    d.profile.notifications = notif.checked;
+    Store.save(d);
+    if (notif.checked && 'Notification' in window && Notification.permission === 'default'){
+      try { await Notification.requestPermission(); } catch(_){}
+    }
+    toast(notif.checked ? 'Notifications enabled.' : 'Notifications disabled.', 'info');
+  });
+
+  root.querySelector('#pw-save').addEventListener('click', async () => {
+    const cur = root.querySelector('#pw-current').value;
+    const nw = root.querySelector('#pw-new').value;
+    const cf = root.querySelector('#pw-confirm').value;
+    if (!cur || !nw) return toast('Fill current and new password.', 'error');
+    if (nw.length < 6) return toast('New password must be at least 6 characters.', 'error');
+    if (nw !== cf) return toast('Passwords do not match.', 'error');
+    try {
+      await Auth.changePassword(Store.user.uid, cur, nw);
+      root.querySelector('#pw-current').value = '';
+      root.querySelector('#pw-new').value = '';
+      root.querySelector('#pw-confirm').value = '';
+      toast('Password updated.', 'success');
+    } catch (err){ toast(err.message, 'error'); }
+  });
+
+  root.querySelector('#sec-save').addEventListener('click', async () => {
+    const cur = root.querySelector('#sec-current').value;
+    const q = root.querySelector('#sec-question').value;
+    const a = root.querySelector('#sec-answer').value;
+    if (!cur) return toast('Enter your current password.', 'error');
+    try {
+      const updated = await Auth.updateSecurity(Store.user.uid, cur, q, a);
+      Store.setUser(updated);
+      root.querySelector('#sec-current').value = '';
+      root.querySelector('#sec-answer').value = '';
+      toast('Security question updated.', 'success');
+      renderSettings(root);
+    } catch (err){ toast(err.message, 'error'); }
+  });
+
+  root.querySelector('#reset-data').addEventListener('click', () => {
+    if (!confirm('Reset ALL study data (sessions, subjects, tasks, notes, routines, exams, MCQ history, achievements)? This cannot be undone.')) return;
+    Store.resetData();
+    const d = Store.data();
+    applyTheme(d.profile.theme, d.profile.accent);
+    toast('All study data reset.', 'info');
+    renderSettings(root);
+  });
+
+  root.querySelector('#settings-logout').addEventListener('click', logout);
+}
+
+/* ================= Init ================= */
+function bindGlobalUI(){
+  $('#menu-btn').addEventListener('click', openMobileSidebar);
+  $('#bottom-menu-btn').addEventListener('click', openMobileSidebar);
+  $('#sidebar-overlay').addEventListener('click', closeMobileSidebar);
+  $('#sidebar-collapse').addEventListener('click', () => {
+    const sb = $('#sidebar');
+    sb.classList.toggle('collapsed');
+    try { localStorage.setItem('studyos_sidebar_collapsed', sb.classList.contains('collapsed') ? '1' : '0'); } catch(_){}
+    setTimeout(() => { if (['dashboard','analytics'].includes(currentRoute)) refreshPage(); }, 280);
+  });
+  $('#topbar-profile').addEventListener('click', () => { location.hash = '#/settings'; });
+  $('#sidebar-logout').addEventListener('click', logout);
+  $('#topbar-logout').addEventListener('click', logout);
+}
+
+function init(){
+  const u = Auth.getCurrentUser();
+  if (u){
+    Store.setUser(u);
+    const d = Store.data();
+    const unlocked = syncProgress(d);
+    if (unlocked.length) Store.save(d);
+    applyTheme(d.profile.theme, d.profile.accent);
+  }
+  try { if (localStorage.getItem('studyos_sidebar_collapsed') === '1') $('#sidebar').classList.add('collapsed'); } catch(_){}
+  bindGlobalUI();
+  window.addEventListener('hashchange', handleRoute);
+  handleRoute();
+  updateClocks();
+  setInterval(updateClocks, 1000);
+  setInterval(updateExamCountdowns, 1000);
+  if (Store.user) startTimerEngine();
+
+  window.addEventListener('studyos:session', () => {
+    if (currentRoute === 'timer') refreshPage();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden){ tickTimer(); updateClocks(); }
+  });
+  window.addEventListener('pagehide', () => {
+    if (!Store.uid) return;
+    const st = Store.getTimerState();
+    if (st && st.running){ st.elapsedSec = getElapsed(st); st.lastTick = Date.now(); Store.saveTimerState(st); }
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (['dashboard','analytics'].includes(currentRoute)) refreshPage();
+    }, 250);
+  });
+}
+
+init();
+</script>
 </body>
 </html>
